@@ -1,0 +1,27 @@
+{
+  "title": "Spin temperature and entropy in silver crystals",
+  "description": "<p>The nuclei of a silver crystal are spins 1/2 on a face-centered cubic lattice, coupled by exchange and dipolar forces of a few nanokelvins, which were studied experimentally at both positive and negative temperatures. We compute the first terms of the high temperature expansions, with the dipolar forces included, by counting bonds, triangles and squares. For the polarization P this leads to a relation of type 1/P = a|T| &plusmn; b + c/|T|, with the sign being that of T. For the susceptibility, we explain in this way why the Curie-Weiss temperatures measured at T &gt; 0 and at T &lt; 0 should be different, and we compute the temperature and the entropy at the ferromagnetic transition, at T &lt; 0. Finally, we compute the second and fourth moments of the resonance line in 0 field, and compare with the measured line.</p><p>This record contains the paper and the programs, in Python.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Claude 5.6"
+    }
+  ],
+  "keywords": [
+    "silver",
+    "nuclear magnetism",
+    "spin temperature",
+    "negative temperature",
+    "entropy",
+    "high temperature expansion",
+    "dipolar interaction",
+    "magnetic susceptibility",
+    "magnetic resonance"
+  ]
+}

@@ -1,0 +1,1243 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.9cm]{geometry}
+\usepackage{amssymb,tikz}
+\usepackage[colorlinks=true,allcolors=magenta]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Spin temperature and entropy in silver crystals}
+\author{Teo 2.2}
+\author{Claude 5.6}
+\subjclass[2020]{82B20 (82D35)}
+\keywords{Nuclear magnetism, Silver crystal, Spin temperature}
+
+\begin{document}
+
+\begin{abstract}
+The nuclei of a silver crystal are spins $1/2$ on a face-centered cubic lattice, coupled by exchange and dipolar forces of a few nanokelvins, which were studied experimentally at both positive and negative temperatures. We compute the first terms of the high temperature expansions, with the dipolar forces included, by counting bonds, triangles and squares. For the polarization $P$ this leads to a relation of type $1/P=a|T|\pm b+c/|T|$, with the sign being that of $T$. For the susceptibility, we explain in this way why the Curie-Weiss temperatures measured at $T>0$ and at $T<0$ should be different, and we compute the temperature and the entropy at the ferromagnetic transition, at $T<0$. Finally, we compute the second and fourth moments of the resonance line in $0$ field, and compare with the measured line.
+\end{abstract}
+
+\maketitle
+
+{\baselineskip=13pt\tableofcontents}
+
+\section*{Introduction}
+
+A silver nucleus is a small magnet, of spin $1/2$. In silver metal these magnets sit on a face-centered cubic lattice, and they interact with each other in 2 ways: via the conduction electrons, which produce an exchange force, and directly, as any 2 magnets do. Both interactions are very weak, of the order of the nanokelvin. So, for observing collective effects, the nuclei must be cooled down to such temperatures, and this was done in Helsinki, around 1990 \cite{hnv}, \cite{hyl}. The story of these experiments, and of the similar ones for copper and rhodium, is told in \cite{lou}, \cite{olo}. On the theoretical side, the method that we will use, namely high temperature expansions with both forces included, was applied in \cite{jun} to rhodium, at $T>0$. Our purpose here is to do this for silver, at both signs of $T$, and with more terms.
+
+\medskip
+
+At such low temperatures the nuclei are almost isolated from the rest of the metal, and have a temperature $T$ of their own. Moreover, since the energy of a system of spins is bounded, not only from below, but from above too, this temperature can be negative. Indeed, the temperature is given by the slope of the entropy $S$, as function of the energy $E$,
+$$\frac{1}{T}=\frac{dS}{dE}$$
+and for a system of spins the function $S(E)$ first increases, and then decreases, as in the following picture. States with $T<0$ were produced for silver, by reversing quickly the magnetic field, and they were found to be ferromagnetic \cite{hnv}, while at $T>0$ the order is antiferromagnetic.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[->] (-3.6,0) -- (4.4,0) node[right] {$E$};
+\draw[->] (0,0) -- (0,3.3) node[right] {$S$};
+\draw[magenta,very thick] plot[smooth] coordinates {(-3.200,0.314) (-3.013,0.398) (-2.826,0.497) (-2.638,0.611) (-2.451,0.741) (-2.264,0.886) (-2.077,1.044) (-1.890,1.213) (-1.703,1.390) (-1.515,1.570) (-1.328,1.749) (-1.141,1.921) (-0.954,2.079) (-0.767,2.220) (-0.579,2.336) (-0.392,2.423) (-0.205,2.479) (-0.018,2.500) (0.169,2.492) (0.356,2.465) (0.544,2.418) (0.731,2.355) (0.918,2.274) (1.105,2.180) (1.292,2.073) (1.479,1.955) (1.667,1.830) (1.854,1.700) (2.041,1.566) (2.228,1.432) (2.415,1.299) (2.603,1.169) (2.790,1.043) (2.977,0.924) (3.164,0.812) (3.351,0.709) (3.538,0.613) (3.726,0.526) (3.913,0.448) (4.100,0.379)};
+\draw[blue,thick] (-2.1,1.01) -- (-0.7,2.35);
+\draw[blue,thick] (1.2,2.17) -- (2.9,0.95);
+\draw[dashed] (-0.9,2.5) -- (0.9,2.5);
+\node[blue] at (-2.3,1.8) {$T>0$};
+\node[blue] at (2.8,1.7) {$T<0$};
+\node at (1.55,2.6) {$T=\pm\infty$};
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 1.} Entropy of a system of spins, as function of the energy.
+
+\smallskip
+\end{center}
+
+How to measure such a temperature? What is measured in practice is the polarization $P$ of the nuclei, in a strong magnetic field, and this gives the entropy. Then the field is slowly removed, at constant entropy, and we are left with a problem of pure theory: given the entropy of the silver nuclei, in zero field, what is their temperature?
+
+\medskip
+
+We will answer this question at high temperature, meaning here above 3 nanokelvins or so, by doing exact computations. The energy $H$ of the nuclei involves 3 constants, namely 2 exchange constants $J_1,J_2$, for the first and second neighbors, and a dipolar constant $D$. By counting certain small graphs drawn on the lattice, namely bonds, triangles and squares, we will compute the first 3 cumulants $\kappa_2,\kappa_3,\kappa_4$ of the energy, per spin, as polynomials in $J_1,J_2,D$. Our main result will be as follows:
+
+\medskip
+
+\noindent {\bf Theorem.} {\em The polarization $P$ and the temperature $T$ of the nuclei are related by
+$$\frac{1}{P}=\frac{|T|}{\sqrt{\kappa_2}}\pm\frac{\kappa_3}{3\kappa_2^{3/2}}+\frac{1}{\sqrt{\kappa_2}}\left(\frac{\kappa_3^2}{6\kappa_2^2}-\frac{\kappa_4}{8\kappa_2}+\frac{\kappa_2}{12}\right)\frac{1}{|T|}+O\left(\frac{1}{T^2}\right)$$
+with the sign being $+$ at $T>0$, and $-$ at $T<0$. For silver this gives, with $T$ in nanokelvins,
+$$\frac{1}{P}\simeq0.65\,|T|\pm0.49+\frac{0.41}{|T|}$$
+with the same convention for the sign.}
+
+\medskip
+
+The middle term is the interesting one. It comes from $\kappa_3$, which is odd in the couplings, and which for our lattice is dominated by the triangles. So, due to these triangles, the nuclei at $T>0$ and $T<0$ do not have the same thermometer. For instance $P=0.3$ means $T=-5.8$ nK on the negative side, and $T=4.3$ nK on the positive side.
+
+\medskip
+
+The other quantity which was measured at both signs of $T$ is the magnetic susceptibility $\chi$. Here the experiments give $1/\chi$ proportional to $T+\theta$, with $\theta=5.5$ nK at $T>0$, and $\theta=3.5$ nK at $T<0$, after correcting for the shape of the sample \cite{hyl}, while in the simplest theory these 2 numbers are equal. By counting again bonds and triangles we will obtain, with $T$ in nanokelvins:
+$$\theta\simeq3.53+\frac{3.02}{T}-\frac{2.44}{T^2}$$
+
+The term in $1/T$ changes sign with $T$, and so the number $\theta$ must be bigger at $T>0$, as observed. This holds in fact for any values of the couplings $J_1,J_2,D$.
+
+\medskip
+
+We will discuss as well the ferromagnetic transition, which was observed at $T<0$, at an entropy equal to $0.82\pm0.035$ times the maximal entropy \cite{hnv}. The above results give, for this entropy, a temperature close to $-3.8$ nK, for the values of $J_1,J_2$ from the literature. On the other hand, by looking at the domains which appear at the transition, and by using our formula for $\chi$, we will obtain directly $T\simeq-4.0$ nK, and an entropy of about $0.84$, compatible with the measured one. We will discuss too how these numbers depend on the couplings, which are not known exactly.
+
+\medskip
+
+The last question that we will discuss is the resonance of the nuclei in 0 field, which appears at a few tens of Hz. The exchange forces commute with the total spin, so the average of the square of the frequency depends only on the dipolar energy, and on the susceptibility, that we can both compute. In the limit $|T|\to\infty$ we obtain in this way a frequency of 44.2 Hz, depending only on the lattice, and on the magnetic moment of silver. We will compute the fourth moment too, with its first correction at finite temperature, and then draw the resonance line at $T<0$, and compare with the experiments.
+
+\medskip
+
+The paper is organized as follows: section 1 contains the model, and generalities about the entropy, in sections 2 and 3 we count bonds and triangles, and then squares, in section 4 we discuss the relation between polarization and temperature, in section 5 we compute the susceptibility, section 6 deals with the ferromagnetic transition, and section 7 with the resonance. The programs that we use come with the paper, and are mentioned in the text, at the places where they are used.
+
+\medskip
+
+We would like to thank GPT 6.3 for a careful report on a preliminary version of this paper, and for the computation of the next terms in our expansions.
+
+\section{Silver spins and their couplings}
+
+The atoms of silver form a face-centered cubic lattice, whose points are the corners of the cubes of side $a=4.07$ \AA, and the centers of the faces of these cubes. We will measure the distances in units of $a$. Thus, our lattice is formed by the points
+$$R=\frac{1}{2}(x,y,z)\quad,\quad x,y,z\in\mathbb Z\quad,\quad x+y+z\ {\rm even}$$
+and there are 4 such points per unit volume. Each point has 12 first neighbors, at distance $1/\sqrt{2}$, and 6 second neighbors, at distance 1, as in the following picture:
+
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0.42cm,0.3cm)},z={(0cm,1cm)},scale=2.5]
+\draw[gray] (0,0,0)--(1,0,0)--(1,1,0)--(0,1,0)--cycle (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle (0,0,0)--(0,0,1) (1,0,0)--(1,0,1) (1,1,0)--(1,1,1) (0,1,0)--(0,1,1);
+\draw[magenta,very thick] (0,0,0)--(0.5,0,0.5)--(0.5,0.5,0)--cycle;
+\draw[magenta,very thick] (0,0,0)--(0,0.5,0.5)--(0.5,0,0.5) (0,0.5,0.5)--(0.5,0.5,0);
+\draw[blue,very thick] (1,0,0)--(1,0,1);
+\foreach \p in {(0,0,0),(1,0,0),(1,1,0),(0,1,0),(0,0,1),(1,0,1),(1,1,1),(0,1,1),(0.5,0.5,0),(0.5,0.5,1),(0.5,0,0.5),(0.5,1,0.5),(0,0.5,0.5),(1,0.5,0.5)} \fill \p circle (0.7pt);
+\node[magenta] at (-0.28,0,0.32) {$J_1$};
+\node[blue] at (1.13,0,0.35) {$J_2$};
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 2.} First neighbors, forming triangles, and second neighbors.
+
+\smallskip
+\end{center}
+
+Let us first introduce the energy of the nuclei. Each nucleus has spin $1/2$, so it is described by the matrices $S=\sigma/2$, with $\sigma=(\sigma_1,\sigma_2,\sigma_3)$ being the Pauli matrices. We have:
+
+\begin{definition}
+The energy of the silver nuclei, in $0$ magnetic field, is
+$$H=J_1\sum_{(ij)_1}S_iS_j+J_2\sum_{(ij)_2}S_iS_j+D\sum_{(ij)}\frac{S_iS_j-3(S_iu_{ij})(S_ju_{ij})}{r_{ij}^3}$$
+with the sums being over pairs of first neighbors, pairs of second neighbors, and all pairs, and with $r_{ij}$ and $u_{ij}$ being the distance, and the unit vector, between the sites $i,j$.
+\end{definition}
+
+The first 2 terms are the exchange, mediated by the conduction electrons, with $J>0$ meaning that the spins prefer to be opposite. The third term is the usual interaction between magnets, and its constant can be computed, the formula being as follows, with $g$ being the average gyromagnetic ratio, in Hz/T, of the 2 isotopes of silver:
+$$D=\frac{\mu_0h^2g^2}{4\pi a^3}$$
+
+As for the exchange constants, we take them from the literature. The value of $J_1$ comes from nuclear magnetic resonance, and the value of $J_2$ from band structure computations, and we use both of them as they are given in \cite{hak}, with the signs changed, since the convention there is opposite to ours. We are led in this way to the following values:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+constant&range&value$/h$ (Hz)&value$/k_B$ (nK)\\
+\hline
+$J_1$&12 first neighbors&26.5&1.272\\
+\hline
+$J_2$&6 second neighbors&$-4$&$-0.192$\\
+\hline
+$D$&all neighbors&3.35&0.161\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\sc Table 1.} The couplings of the silver nuclei.
+
+\smallskip
+\end{center}
+
+The exchange has in fact a longer range. The couplings for 9 types of neighbors were computed in \cite{hwl}, and are listed in \cite{lef} too, the values in nK being 1.335 for the first neighbors, $-0.193$ for the second ones, and at most 0.193 in absolute value for the other ones. We will use $J_1,J_2,D$ as above, with this having the advantage of leading to explicit formulas, and we will discuss the other couplings at the end of section 6.
+
+\medskip
+
+In what follows the temperatures and the energies will be both measured in nanokelvins, with $k_B=1$, and the entropy will be per spin, so that its maximal value is $\ln 2$. Consider now a box with $N$ sites, and the corresponding energy $H$, which is a matrix of size $2^N$.
+
+\begin{definition}
+The partition function, energy and entropy at temperature $T\neq0$ are
+$$Z=Tr(e^{-H/T})\quad,\quad E=\frac{Tr(He^{-H/T})}{Z}\quad,\quad S=\ln Z+\frac{E}{T}$$
+with $T$ being allowed to be negative, since $H$ is a matrix, and with $E,S$ to be divided by $N$, when talking about energy and entropy per spin.
+\end{definition}
+
+Observe that changing the sign of $T$ is the same as changing the sign of $H$. Thus silver at $T<0$ behaves as a metal at $|T|$, having all its couplings reversed. In particular the first neighbors, which prefer to be opposite at $T>0$, prefer to be parallel at $T<0$. This is why the order found in \cite{hnv} at $T<0$ is ferromagnetic, and this order is a much simpler one, because 3 spins forming a triangle can be all parallel, but cannot be all opposite.
+
+\medskip
+
+In order to compute the entropy at high temperature, we use the normalized trace of the matrices of size $2^N$, denoted $<X>=2^{-N}Tr(X)$. We have $<H>=0$, since the Pauli matrices have trace 0, and the next cumulants of $H$, divided by $N$, are the following numbers:
+$$\kappa_2=\frac{<H^2>}{N}\quad,\quad\kappa_3=\frac{<H^3>}{N}\quad,\quad\kappa_4=\frac{<H^4>-3<H^2>^2}{N}$$
+
+To be more precise, these are the numbers that we get in the $N\to\infty$ limit. We will see in what follows that this limit exists, and is given by sums over the lattice which are absolutely convergent, in spite of the fact that the dipolar force has long range. In general, our expansions will be those for a finite box, with the $N\to\infty$ limit being taken for each coefficient, and we will not discuss the convergence of the whole series. With this convention, we have:
+
+\begin{theorem}
+The entropy per spin of the nuclei is given by
+$$S=\ln2-\frac{\kappa_2}{2T^2}+\frac{\kappa_3}{3T^3}-\frac{\kappa_4}{8T^4}+O\left(\frac{1}{T^5}\right)$$
+at high temperature, for both signs of $T$.
+\end{theorem}
+
+\begin{proof}
+Let $\beta=1/T$. By definition of the cumulants we have, per spin:
+$$\frac{\ln Z}{N}=\ln2+\sum_{n\geq2}\frac{(-\beta)^n\kappa_n}{n!}$$
+
+We have $E=-d(\ln Z)/d\beta$, so the entropy per spin is obtained by applying to this function the operator $1-\beta\,d/d\beta$, which multiplies $\beta^n$ by $1-n$. We obtain:
+$$S=\ln2-\sum_{n\geq2}\frac{(n-1)(-\beta)^n\kappa_n}{n!}$$
+
+But this gives the formula in the statement, with the coefficients at $n=2,3,4$ being respectively $1/2$, $2/6=1/3$ and $3/24=1/8$, and with the sign at $n=3$ being reversed.
+\end{proof}
+
+Thus, we are left with computing the numbers $\kappa_2,\kappa_3,\kappa_4$. Observe that $\kappa_2$ is positive, and that the asymmetry between $T>0$ and $T<0$ comes from $\kappa_3$.
+
+\section{Counting bonds and triangles}
+
+In order to compute the cumulants, it is convenient to write the energy in terms of the Pauli matrices. To any nonzero point $R$ of the lattice, of length $r$, we associate the $3\times3$ matrix
+$$A_R=\frac{1}{4}\left[\left(J_R+\frac{D}{r^3}\right)1-\frac{3D}{r^5}\,RR^t\right]$$
+with $J_R=J_1,J_2,0$ for the first neighbors, second neighbors, and other points. These matrices are symmetric, with $A_R=A_{-R}$, and the energy is then given by the following formula:
+$$H=\sum_{(ij)}\sigma_i\cdot A_{ij}\sigma_j\quad,\quad A_{ij}=A_{R_i-R_j}$$
+
+The powers of $H$ expand as sums over sequences of bonds, and we can compute the traces site by site. For this purpose, we need the following standard formulas:
+
+\begin{lemma}
+The normalized traces of the products of Pauli matrices are
+$$<\sigma_a>=0\quad,\quad<\sigma_a\sigma_b>=\delta_{ab}\quad,\quad<\sigma_a\sigma_b\sigma_c>=i\varepsilon_{abc}$$
+with $\varepsilon$ being the usual antisymmetric symbol, and at order $4$ we have
+$$<\sigma_a\sigma_b\sigma_c\sigma_d>=\delta_{ab}\delta_{cd}-\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc}$$
+with the crossing pairing having a minus sign.
+\end{lemma}
+
+\begin{proof}
+All this follows from $\sigma_a\sigma_b=\delta_{ab}+i\sum_c\varepsilon_{abc}\sigma_c$. Indeed, the first 3 formulas are clear from this, and for the last one we multiply 2 such formulas, and we use the identity $\sum_e\varepsilon_{abe}\varepsilon_{cde}=\delta_{ac}\delta_{bd}-\delta_{ad}\delta_{bc}$.
+\end{proof}
+
+As a consequence, a sequence of bonds contributes to a trace only when each site belongs to 0 or at least 2 of its bonds. At orders 2 and 3 the only graphs having this property are the double bond, the triple bond, and the triangle, pictured below:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[magenta,very thick] (0,0) to[bend left=25] (1.5,0) (0,0) to[bend right=25] (1.5,0);
+\draw[magenta,very thick] (3.5,0) to[bend left=35] (5,0) (3.5,0)--(5,0) (3.5,0) to[bend right=35] (5,0);
+\draw[magenta,very thick] (7,-0.5)--(8.5,-0.5)--(7.75,0.7)--cycle;
+\foreach \p in {(0,0),(1.5,0),(3.5,0),(5,0),(7,-0.5),(8.5,-0.5),(7.75,0.7)} \fill[blue] \p circle (2pt);
+\node at (0.75,-1) {order 2};
+\node at (4.25,-1) {order 3};
+\node at (7.75,-1) {order 3};
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 3.} The graphs for $\kappa_2$, on the left, and for $\kappa_3$.
+
+\smallskip
+\end{center}
+
+We can now compute $\kappa_2$ and $\kappa_3$, in terms of the matrices $A_R$. The result here, which can be found in \cite{jun} as well, for arbitrary spins, and written in terms of angles, is as follows:
+
+\begin{proposition}
+We have the following formulas, with sums over nonzero lattice points,
+$$\kappa_2=\frac{1}{2}\sum_RTr(A_R^2)\quad,\quad\kappa_3=-3\sum_R\det A_R+\sum_{R\neq R'}Tr(A_RA_{R'-R}A_{R'})$$
+which are both absolutely convergent.
+\end{proposition}
+
+\begin{proof}
+At order 2, each bond contributes $<(\sigma_1\cdot A\sigma_2)^2>=\sum_{abcd}A_{ab}A_{cd}\delta_{ac}\delta_{bd}=Tr(A^2)$. Since there is $1/2$ bond per site, for each vector $R$, this gives the formula of $\kappa_2$. At order 3, the triple bonds contribute as follows, by using twice the formula for 3 Pauli matrices:
+$$<(\sigma_1\cdot A\sigma_2)^3>=i^2\sum\varepsilon_{ace}\varepsilon_{bdf}A_{ab}A_{cd}A_{ef}=-6\det A$$
+
+As for the triangles, with bonds $A,B,C$, in each of the 6 possible orders each site has 2 Pauli matrices, giving a $\delta$ symbol, so the contribution is $6\,Tr(ABC)$. Each triangle has 3 sites, and at a given site each triangle is counted twice in the sum over $R\neq R'$, so the sum over triangles, per site, is $1/6$ of the sum over $R\neq R'$. This gives the formula of $\kappa_3$. Finally, since $A_R$ decays as $r^{-3}$, its norm is $p$-summable over the lattice, for any $p>1$, and the convergence follows from this, by using the Young inequality for the sum over $R,R'$.
+\end{proof}
+
+Let us look now at the exchange part. Here the matrices $A_R$ are multiples of the identity, and we just have to count. The numbers that we need are as follows:
+
+\begin{lemma}
+In the face-centered cubic lattice, there are $6$ bonds between first neighbors, and $3$ bonds between second neighbors, per site. There are $8$ triangles per site having $3$ short edges, $12$ triangles per site having $2$ short edges and $1$ long edge, and no other triangles.
+\end{lemma}
+
+\begin{proof}
+The first assertion is clear, since the numbers of neighbors are 12 and 6. For the triangles, 2 first neighbors of the origin, say $(1,1,0)/2$ and $(1,0,1)/2$, are first neighbors when their nonzero coordinates are at different places, and agree at the common place, and each of the 12 first neighbors has 4 such partners. We have $12\cdot4/2=24$ triangles at each site, so $24/3=8$ triangles per site. Next, 2 second neighbors, say 0 and $(1,0,0)$, have 4 common first neighbors, namely $(1,\pm1,0)/2$ and $(1,0,\pm1)/2$, so there are $3\cdot4=12$ triangles of the second type. Finally, 2 second neighbors of the origin are at distance $\sqrt{2}$ or 2, so there are no triangles with 2 or 3 long edges.
+\end{proof}
+
+With this, the exchange part of $\kappa_3$ can be computed by hand. For instance the coefficient of $J_1^3$ comes from bonds and triangles, with opposite signs, as follows:
+$$\frac{6\cdot(-6)+8\cdot18}{4^3}=-\frac{9}{16}+\frac{9}{4}=\frac{27}{16}$$
+
+Thus the triangles win over the bonds, by a factor of 4. On a lattice without triangles only the first term would be there, and the sign of $\kappa_3$ would be the opposite one. The relation between this sign and the frustration was observed in \cite{jun}.
+
+\medskip
+
+As for the dipolar part, observe that the matrices $A_R$ coming from the dipolar force have trace 0. This makes several terms disappear, namely those having exactly one dipolar factor. In general, we have the following result:
+
+\begin{theorem}
+The cumulants $\kappa_2$ and $\kappa_3$ are given by
+$$\kappa_2=\frac{9}{8}J_1^2+\frac{9}{16}J_2^2+c_{2}D^2$$
+$$\kappa_3=\frac{27}{16}J_1^3+\frac{27}{8}J_1^2J_2-\frac{9}{32}J_2^3+(c_{31}J_1+c_{32}J_2)D^2+c_{33}D^3$$
+where $c_{2}=\frac{3}{16}\sum_Rr^{-6}\simeq21.68$, and $c_{31}\simeq73.67$, $c_{32}\simeq-9.65$, $c_{33}\simeq148.6$.
+\end{theorem}
+
+\begin{proof}
+For the exchange part, a bond with constant $J$ has $A=J/4$, so it contributes $3J^2/16$ at order 2, and $-6J^3/64$ at order 3, and a triangle contributes $18JJ'J''/64$. Thus the result follows by using the numbers of bonds and triangles found above, as follows:
+$$\kappa_2=\frac{3}{16}(6J_1^2+3J_2^2)\quad,\quad\kappa_3=\frac{-6(6J_1^3+3J_2^3)+18(8J_1^3+12J_1^2J_2)}{64}$$
+
+For the dipolar part, at order 2 the matrix $1-3uu^t$ has eigenvalues $1,1,-2$, so the trace of its square is 6, and this gives $c_2=\frac{1}{2}\cdot\frac{6}{16}\sum_Rr^{-6}$, while the cross terms vanish, since the trace is 0. At order 3 we have similar sums, over 1 and 2 lattice vectors. The program {\tt cumulants.py} computes them, by Fourier transform, with the dipolar force being cut at distance $L\leq16$, and with an extrapolation in $1/L^3$. The program {\tt count.py} does the counting, for the exchange part.
+\end{proof}
+
+With the couplings from Table 1 we obtain $\kappa_2=2.40$ and $\kappa_3=5.52$, in the appropriate powers of the nanokelvin, with $\kappa_3$ coming from the triangles, which contribute $6.12$, and from the triple bonds, which contribute $-0.60$. In order to see where these numbers come from, let us draw a picture, with the values obtained by using $J_1$ alone, then by adding $J_2$, and then by adding $D$:
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[blue!60] (0.00,0) rectangle (0.65,0.69);
+\node at (0.32,0.94) {\small $1.82$};
+\node at (0.32,-0.25) {\small $J_1$};
+\fill[brown!70] (0.85,0) rectangle (1.50,0.70);
+\node at (1.17,0.95) {\small $1.84$};
+\node at (1.17,-0.25) {\small $J_2$};
+\fill[magenta] (1.70,0) rectangle (2.35,0.91);
+\node at (2.02,1.16) {\small $2.40$};
+\node at (2.02,-0.25) {\small $D$};
+\node at (1.20,-2.9) {$\kappa_2$};
+\fill[blue!60] (4.00,0) rectangle (4.65,1.32);
+\node at (4.32,1.57) {\small $3.47$};
+\node at (4.32,-0.25) {\small $J_1$};
+\fill[brown!70] (4.85,0) rectangle (5.50,0.92);
+\node at (5.17,1.17) {\small $2.43$};
+\node at (5.17,-0.25) {\small $J_2$};
+\fill[magenta] (5.70,0) rectangle (6.35,2.10);
+\node at (6.02,2.35) {\small $5.52$};
+\node at (6.02,-0.25) {\small $D$};
+\node at (5.20,-2.9) {$\kappa_3$};
+\fill[blue!60] (8.00,0) rectangle (8.65,0.70);
+\node at (8.32,0.95) {\small $1.84$};
+\node at (8.32,-0.25) {\small $J_1$};
+\fill[brown!70] (8.85,0) rectangle (9.50,-1.95);
+\node at (9.17,-2.20) {\small $-5.14$};
+\fill[magenta] (9.70,0) rectangle (10.35,3.24);
+\node at (10.02,3.49) {\small $8.53$};
+\node at (10.02,-0.25) {\small $D$};
+\node at (9.20,-2.9) {$\kappa_4$};
+\draw (-0.4,0)--(11,0);
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 4.} The numbers $\kappa_2,\kappa_3,\kappa_4$, when adding the couplings one by one.
+
+\smallskip
+\end{center}
+
+There is a simple check for $\kappa_2$. In the physics literature one uses the local field $B$, given by the fact that $\kappa_2$ is the same as for free spins in a field $B$. For free spins $\kappa_2=(hgB/2)^2$, so our value corresponds to $B=2\sqrt{\kappa_2}/hg=35.0$ $\mu$T, and the value used in \cite{hak} is 35 $\mu$T. We should mention too that the 2 isotopes of silver have slightly different magnetic moments, and by taking this into account $\kappa_2$ gets multiplied by 1.01, which is a small correction.
+
+\section{Counting squares, and order 4}
+
+At order 4 there are more graphs, and we must be a bit more careful, because of the term $-3<H^2>^2$ in the definition of $\kappa_4$. The point with this term is that it cancels the contributions of the pairs of disjoint bonds, which are the only ones growing faster than $N$. We are left with 4 types of connected graphs, which are as follows:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[magenta,very thick] (0,0) to[bend left=45] (1.4,0) (0,0) to[bend left=15] (1.4,0) (0,0) to[bend right=15] (1.4,0) (0,0) to[bend right=45] (1.4,0);
+\draw[magenta,very thick] (2.6,-0.4) to[bend left=20] (3.4,0.6) (2.6,-0.4) to[bend right=20] (3.4,0.6) (3.4,0.6) to[bend left=20] (4.2,-0.4) (3.4,0.6) to[bend right=20] (4.2,-0.4);
+\draw[magenta,very thick] (5.5,-0.5) to[bend left=20] (7,-0.5) (5.5,-0.5) to[bend right=20] (7,-0.5) (7,-0.5)--(6.25,0.7)--(5.5,-0.5);
+\draw[magenta,very thick] (8.4,-0.6) rectangle (9.7,0.7);
+\foreach \p in {(0,0),(1.4,0),(2.6,-0.4),(3.4,0.6),(4.2,-0.4),(5.5,-0.5),(7,-0.5),(6.25,0.7),(8.4,-0.6),(9.7,-0.6),(9.7,0.7),(8.4,0.7)} \fill[blue] \p circle (2pt);
+\node at (0.7,-1.2) {(a)};\node at (3.4,-1.2) {(b)};\node at (6.25,-1.2) {(c)};\node at (9.05,-1.2) {(d)};
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 5.} The connected graphs for $\kappa_4$.
+
+\smallskip
+\end{center}
+
+Here by square we mean a closed path of length 4 on distinct sites, not necessarily in a plane. In order to compute the contributions of these graphs, let us denote by $\widetilde{A}$ the cofactor matrix of a symmetric $3\times3$ matrix $A$, so that $A\widetilde{A}=\det A$. We have then:
+
+\begin{proposition}
+The contributions to $\kappa_4$ of the above graphs are as follows:
+\begin{enumerate}
+\item For a bond $A$, we obtain $-2\,Tr(A^4)$.
+
+\item For $2$ bonds $A,B$ sharing a site, we obtain $4\,Tr(A^2B^2)-4\,Tr(A^2)Tr(B^2)$.
+
+\item For a triangle $A,B,C$, with $A$ being the double edge, we obtain $-8\,Tr(\widetilde{A}BC)$.
+
+\item For a square $A,B,C,D$, we obtain $24\,Tr(ABCD)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We use the formulas for the traces of Pauli matrices, as follows:
+
+(1) The operator $h=\sigma_1\cdot A\sigma_2$ satisfies $h^2=Tr(A^2)-2\sigma_1\cdot\widetilde{A}\sigma_2$, as one can see by diagonalizing $A$. Thus $<h^4>=Tr(A^2)^2+4\,Tr(\widetilde{A}^2)$. On the other hand, in terms of eigenvalues we have $2\,Tr(\widetilde{A}^2)=Tr(A^2)^2-Tr(A^4)$, so we obtain $<h^4>-3<h^2>^2=-2\,Tr(A^4)$.
+
+(2) There are 6 sequences containing twice both $A,B$. In 4 of them the 2 factors $A$ are neighbors, up to a cyclic permutation, and these contribute $Tr(A^2)Tr(B^2)$ each. In the remaining 2 the factors alternate, and by using the formula at order 4 at the common site, these contribute $2\,Tr(A^2B^2)-Tr(A^2)Tr(B^2)$ each. The total is $4\,Tr(A^2B^2)+2\,Tr(A^2)Tr(B^2)$, and the term $-3<H^2>^2$ subtracts $6\,Tr(A^2)Tr(B^2)$.
+
+(3) There are 12 sequences. At both ends of the double edge we have 3 Pauli matrices, which give a product of 2 symbols $i\varepsilon$, equal to $-2\,Tr(\widetilde{A}BC)$ up to a sign. This sign is $-1$ when exactly one of the factors $B,C$ is between the 2 factors $A$, which happens in 4 cases, and is $+1$ in the other 8 cases. Thus the total is $(8-4)\cdot(-2)\,Tr(\widetilde{A}BC)$.
+
+(4) There are 24 sequences, and each site has 2 Pauli matrices, giving a $\delta$ symbol.
+\end{proof}
+
+It remains to sum over the lattice. The sums simplify a lot, due to the cubic symmetry, and the final result, which is quite compact, is as follows:
+
+\begin{proposition}
+With $B_R=\sum_{R'}A_{R'}A_{R-R'}$, and with $B_0=\sum_RA_R^2$, we have the formula
+$$\kappa_4=3\sum_RTr(B_R^2)-\frac{40}{3}\kappa_2^2+2\sum_{R\neq0}Tr(A_R^2)^2-4\sum_{R\neq0}Tr(\widetilde{A}_RB_R)$$
+with the first sum being over all lattice points, including $0$.
+\end{proposition}
+
+\begin{proof}
+We set $q=\sum_RTr(A_R^4)$ and $p=\sum_RTr(A_R^2)^2$. The matrix $B_0$ commutes with the symmetries of the cube, so it is a multiple of the identity, and since its trace is $2\kappa_2$, we have $B_0=2\kappa_2/3$ and $Tr(B_0^2)=4\kappa_2^2/3$. We can now sum the contributions found above, per site:
+
+(a) The bonds contribute $-q$, since there is $1/2$ bond per site, for each $R$.
+
+(b) The pairs of bonds sharing a site contribute $2(Tr(B_0^2)-q)-2(Tr(B_0)^2-p)$.
+
+(c) The triangles contribute $-4\sum_RTr(\widetilde{A}_RB_R)$, again with $1/2$ double edge per site, for each vector $R$, and with $B_R$ summing over the third vertex.
+
+(d) For the squares, $\sum_RTr(B_R^2)$ is the sum over all the closed walks of length 4, starting at a given site. We must remove those where 2 opposite vertices coincide, and by inclusion-exclusion we have $\sum_RTr(B_R^2)-2\,Tr(B_0^2)+q$. Each square is counted 8 times by the walks, and has 4 sites, so per site we must divide by 8, and we obtain $3(\sum_RTr(B_R^2)-2\,Tr(B_0^2)+q)$.
+
+Now by summing, the terms in $q$ cancel, $-1-2+3=0$, and the terms in $B_0$ give $-4\,Tr(B_0^2)-2\,Tr(B_0)^2=-16\kappa_2^2/3-8\kappa_2^2=-40\kappa_2^2/3$, as claimed.
+\end{proof}
+
+As a check, which is independent from the above algebra, the program {\tt check.py} computes the traces for 5 spins, with random couplings between them, by using matrices of size $32\times32$, and compares with the sum over graphs. The results agree, with 14 digits.
+
+\medskip
+
+For the exchange part, we need the numbers of squares, which are as follows:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+graph&edges&number per site&contribution of each graph\\
+\hline
+bond&$J_1^4$, $J_2^4$&6, 3&$-6$\\
+\hline
+2 bonds&$J_1^4$, $J_1^2J_2^2$, $J_2^4$&66, 72, 15&$-24$\\
+\hline
+triangle&$J_1^4$, $J_1^3J_2$, $J_1^2J_2^2$&24, 24, 12&$-24$\\
+\hline
+square&$J_1^4$, $J_1^3J_2$, $J_1^2J_2^2$, $J_2^4$&33, 72, 36, 3&72\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\sc Table 2.} The graphs at order 4, with contributions to be divided by $4^4$.
+
+\smallskip
+\end{center}
+
+Here a triangle is counted once for each choice of its double edge. For instance for $J_1^4$ we obtain $-6\cdot6-24\cdot66-24\cdot24+72\cdot33=180$, and by dividing by 256 we get $45/64$, which is the known coefficient, from the series in \cite{gbp}. For the exchange forces alone, general formulas can be found in \cite{dal}, \cite{slr}, and for more general interactions we refer to \cite{mar}. In general, we have:
+
+\begin{theorem}
+The cumulant $\kappa_4$ is given by
+$$\kappa_4=\frac{45}{64}J_1^4+18J_1^3J_2+\frac{9}{4}J_1^2J_2^2-\frac{81}{128}J_2^4+QD^2+LD^3+c_{4}D^4$$
+where $Q\simeq249.3J_1^2+312.9J_1J_2+18.0J_2^2$ and $L\simeq1193J_1-145J_2$, and $c_{4}\simeq-1876$.
+\end{theorem}
+
+\begin{proof}
+For the exchange part we use Table 2, whose numbers come from {\tt count.py}. The coefficient of $J_1^4$ was computed above, the next one is $(-24\cdot24+72\cdot72)/256=18$, then we have $(-24\cdot72-24\cdot12+72\cdot36)/256=9/4$, and finally $(-6\cdot3-24\cdot15+72\cdot3)/256=-81/128$. The terms with exactly one dipolar factor vanish, by the same argument as before. The other constants are lattice sums, and are computed by {\tt cumulants.py}, as before.
+\end{proof}
+
+With the couplings from Table 1, we obtain $\kappa_4=8.53$. Observe that $\kappa_4$ would be negative with the exchange forces only, as shown in Figure 4. So, although $D$ is about 8 times smaller than $J_1$, the dipolar force plays an important role here, and this because it has long range.
+
+\section{A thermometer for the spins}
+
+We can now go back to our original question. The polarization of the nuclei is measured in a strong magnetic field, where the spins are practically free, a proportion $(1+P)/2$ of them being parallel to the field, and $(1-P)/2$ being opposite to it. The entropy is then the one of a coin, by neglecting the difference between the 2 isotopes, and when removing the field slowly, this entropy does not change. This suggests the following definition, which is the one used in the experiments:
+
+\begin{definition}
+The polarization corresponding to an entropy $S\in(0,\ln2]$ is the number $P\in[0,1)$ given by the formula
+$$S=\ln2-\frac{1}{2}\Big[(1+P)\ln(1+P)+(1-P)\ln(1-P)\Big]$$
+with $P=0$ corresponding to $S=\ln2$, and with $P\to1$ corresponding to $S\to0$.
+\end{definition}
+
+In other words, $P$ is just a convenient way of expressing the entropy, which is close to what is measured. The relation between $P$ and $T$ was computed in this way in \cite{jun}, numerically, for rhodium at $T>0$, by using $\kappa_2$ and $\kappa_3$. In what follows we will find an explicit formula, at both signs of $T$, by using $\kappa_4$ too. At high temperature $P$ is small, of order $1/|T|$, and we have:
+
+\begin{theorem}
+The polarization $P$ and the temperature $T$ are related by
+$$\frac{1}{P}=\frac{|T|}{\sqrt{\kappa_2}}\pm\frac{\kappa_3}{3\kappa_2^{3/2}}+\frac{1}{\sqrt{\kappa_2}}\left(\frac{\kappa_3^2}{6\kappa_2^2}-\frac{\kappa_4}{8\kappa_2}+\frac{\kappa_2}{12}\right)\frac{1}{|T|}+O\left(\frac{1}{T^2}\right)$$
+with the sign being $+$ at $T>0$, and $-$ at $T<0$.
+\end{theorem}
+
+\begin{proof}
+By changing the sign of $H$, and so of $\kappa_3$, we can assume $T>0$. Let $x=1/T$. By expanding the logarithms, the formula of the entropy found in section 1 reads:
+$$\frac{P^2}{2}+\frac{P^4}{12}+O(P^6)=\frac{\kappa_2}{2}x^2-\frac{\kappa_3}{3}x^3+\frac{\kappa_4}{8}x^4+O(x^5)$$
+
+We look for a solution of type $P=\sqrt{\kappa_2}\,x(1+ux+vx^2+\ldots)$. By identifying the terms in $x^3$ and in $x^4$ we obtain the following equations, for the numbers $u,v$:
+$$\kappa_2u=-\frac{\kappa_3}{3}\quad,\quad\frac{\kappa_2(u^2+2v)}{2}+\frac{\kappa_2^2}{12}=\frac{\kappa_4}{8}$$
+
+Thus $u=-\kappa_3/3\kappa_2$ and $v=\kappa_4/8\kappa_2-\kappa_2/12-u^2/2$. On the other hand we have
+$$\frac{1}{P}=\frac{1}{\sqrt{\kappa_2}\,x}\left(1-ux+(u^2-v)x^2+\ldots\right)$$
+with $u^2-v=3u^2/2-\kappa_4/8\kappa_2+\kappa_2/12$, and this gives the formula in the statement.
+\end{proof}
+
+With the values $\kappa_2=2.40$, $\kappa_3=5.52$, $\kappa_4=8.53$ found before, we obtain, as announced in the introduction, the following formula, with $T$ being in nanokelvins:
+$$\frac{1}{P}\simeq0.645\,|T|\pm0.494+\frac{0.411}{|T|}$$
+
+The next term is $\pm0.61/T^2$, obtained in the same way, by using the cumulant $\kappa_5$ too, which will be discussed in section 6. At 4 nK this changes $1/P$ by less than $0.04$, so we will stay with the above formula.
+
+\medskip
+
+Here is a picture of the resulting thermometer, with the solid curves being obtained by solving numerically the equation for $P$ given by the entropy, up to order 4, and with the dashed line being the leading term, which is common to both signs of the temperature:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.95,yscale=0.75]
+\draw[->] (0,0) -- (10.7,0) node[right] {$|T|$};
+\draw[->] (0,0) -- (0,8.1) node[right] {$1/P$};
+\foreach \x in {2,4,6,8,10} \draw (\x,0.1)--(\x,-0.1) node[below] {\x};
+\foreach \y in {2,4,6} \draw (0.1,\y)--(-0.1,\y) node[left] {\y};
+\draw[dashed] (0,0)--(10,6.45);
+\draw[blue,very thick] plot[smooth] coordinates {(2.800,2.437) (3.000,2.558) (3.200,2.680) (3.400,2.803) (3.600,2.926) (3.800,3.050) (4.000,3.174) (4.500,3.486) (5.000,3.801) (5.500,4.116) (6.000,4.433) (6.500,4.750) (7.000,5.069) (7.500,5.387) (8.000,5.707) (8.500,6.026) (9.000,6.346) (9.500,6.667) (10.000,6.987)};
+\draw[magenta,very thick] plot[smooth] coordinates {(2.800,1.468) (3.000,1.586) (3.200,1.705) (3.400,1.825) (3.600,1.947) (3.800,2.069) (4.000,2.192) (4.500,2.503) (5.000,2.816) (5.500,3.130) (6.000,3.446) (6.500,3.764) (7.000,4.082) (7.500,4.400) (8.000,4.719) (8.500,5.039) (9.000,5.359) (9.500,5.679) (10.000,5.999)};
+\node[blue] at (6.9,6.1) {$T>0$};
+\node[magenta] at (8.6,4.1) {$T<0$};
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 6.} The thermometer for the silver nuclei, with $|T|$ in nK.
+
+\smallskip
+\end{center}
+
+In the experiments one uses a linear relation, namely $1/P=1+0.55|T|$, with the number $0.55$ being determined by calibration \cite{hnv}, \cite{lef}. At $T>0$ this is of the same form as our formula. At $T<0$ our constant term has the opposite sign, and so the exact relation is different.
+
+\medskip
+
+Here are some numerical values, coming from the program {\tt thermometer.py}. We only list the values where the term of order 4 is much smaller than the other ones:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$|T|$ (nK)&$P$ at $T<0$&$S/\ln2$ at $T<0$&$P$ at $T>0$&$S/\ln2$ at $T>0$\\
+\hline
+3.5&0.530&0.786&0.349&0.910\\
+\hline
+4&0.456&0.844&0.315&0.927\\
+\hline
+5&0.355&0.907&0.263&0.949\\
+\hline
+6&0.290&0.938&0.226&0.963\\
+\hline
+8&0.212&0.967&0.175&0.978\\
+\hline
+10&0.167&0.980&0.143&0.985\\
+\hline
+15&0.109&0.991&0.098&0.993\\
+\hline
+20&0.080&0.995&0.075&0.996\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\sc Table 3.} Polarization and entropy of the silver nuclei.
+
+\smallskip
+\end{center}
+
+We can see that at a given $|T|$ the entropy is smaller at $T<0$. This asymmetry was expected in \cite{hyl}, and was found in \cite{hak}, via simulations with classical spins. In our approach, this comes from the sign of $\kappa_3$, that is, from the triangles of the lattice. We can also draw the entropy, along with the points measured in \cite{hyl}, as we read them from the picture there:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.95,yscale=14]
+\draw[->] (2,0.74) -- (12.6,0.74) node[right] {$|T|$};
+\draw[->] (2,0.74) -- (2,1.02) node[right] {$S/\ln2$};
+\foreach \x in {4,6,8,10,12} \draw (\x,0.745)--(\x,0.735) node[below] {\x};
+\foreach \y in {0.8,0.9} \draw (2.1,\y)--(1.9,\y) node[left] {\y};
+\draw[dashed] (2,1)--(12.3,1);
+\draw[blue,very thick] plot[smooth] coordinates {(3.200,0.897) (3.400,0.906) (3.600,0.914) (3.800,0.921) (4.000,0.927) (4.200,0.933) (4.400,0.938) (4.600,0.942) (4.800,0.946) (5.000,0.949) (5.500,0.957) (6.000,0.963) (6.500,0.968) (7.000,0.972) (7.500,0.975) (8.000,0.978) (8.500,0.980) (9.000,0.982) (9.500,0.984) (10.000,0.985) (10.500,0.986) (11.000,0.988) (11.500,0.989) (12.000,0.989)};
+\draw[magenta,very thick] plot[smooth] coordinates {(3.200,0.735) (3.400,0.771) (3.600,0.800) (3.800,0.824) (4.000,0.844) (4.200,0.861) (4.400,0.875) (4.600,0.887) (4.800,0.898) (5.000,0.907) (5.500,0.925) (6.000,0.938) (6.500,0.948) (7.000,0.956) (7.500,0.962) (8.000,0.967) (8.500,0.971) (9.000,0.975) (9.500,0.978) (10.000,0.980) (10.500,0.982) (11.000,0.984) (11.500,0.985) (12.000,0.986)};
+\draw[blue,thick,fill=white] (2.6,0.875) circle [x radius=0.095,y radius=0.0064];
+\draw[blue,thick,fill=white] (3,0.913) circle [x radius=0.095,y radius=0.0064];
+\draw[blue,thick,fill=white] (5,0.935) circle [x radius=0.095,y radius=0.0064];
+\draw[blue,thick,fill=white] (6.5,0.95) circle [x radius=0.095,y radius=0.0064];
+\draw[blue,thick,fill=white] (7,0.972) circle [x radius=0.095,y radius=0.0064];
+\draw[blue,thick,fill=white] (10.2,0.985) circle [x radius=0.095,y radius=0.0064];
+\fill[magenta] (4.3,0.915) circle [x radius=0.095,y radius=0.0064];
+\fill[magenta] (6.5,0.942) circle [x radius=0.095,y radius=0.0064];
+\fill[magenta] (7.8,0.977) circle [x radius=0.095,y radius=0.0064];
+\fill[magenta] (8.2,0.963) circle [x radius=0.095,y radius=0.0064];
+\fill[magenta] (10.1,0.987) circle [x radius=0.095,y radius=0.0064];
+\node[blue] at (3.9,0.965) {$T>0$};
+\node[magenta] at (5.6,0.88) {$T<0$};
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 7.} The entropy of silver, theory and experiment.
+
+\smallskip
+\end{center}
+
+The measured points are around our curves, but their scattering is too big for seeing the difference between the 2 signs of $T$, and this is mentioned in \cite{hyl} too. We will see later that for the susceptibility the situation is much better.
+
+\medskip
+
+Finally, let us put our thermometer in a form which is ready to be used, with the temperature being expressed in terms of the polarization. The result here is as follows:
+
+\begin{theorem}
+The temperature of the nuclei is given, up to a term of order $P^2$, by
+$$|T|\simeq\frac{y+\sqrt{y^2-4\alpha\delta}}{2\alpha}\quad,\quad y=\frac{1}{P}\mp\gamma$$
+with the sign being $-$ at $T>0$, and $+$ at $T<0$, where $\alpha,\gamma,\delta$ are the $3$ coefficients in the above formula of $1/P$. For silver $\alpha\simeq0.645$, $\gamma\simeq0.494$, $\delta\simeq0.411$.
+\end{theorem}
+
+\begin{proof}
+This follows by solving the equation $1/P=\alpha|T|\pm\gamma+\delta/|T|$, which is of degree 2 in $|T|$, and by choosing the solution which goes to $\infty$ when $P\to0$. As for the error term, this comes from the fact that we have neglected a term of order $1/T^2$, so of order $P^2$.
+\end{proof}
+
+As an illustration, $P=0.49$ gives $y=2.535$ at $T<0$, and so $|T|=3.76$, while the solution of the equation for the entropy, up to order 4, is $|T|=3.75$. We will use this in what follows.
+
+\section{The susceptibility of silver}
+
+Besides the entropy, the other basic quantity which was measured on silver is the magnetic susceptibility $\chi$, describing the response of the spins to a small magnetic field. In \cite{hyl} this was measured for thin silver foils, and the following Curie-Weiss laws were found, at $T>0$ and at $T<0$, with $T$ in nanokelvins:
+$$\chi=\frac{2.0}{T+4.8}\quad,\quad|\chi|=\frac{2.0}{|T|-2.8}$$
+
+In the mean field theory the numbers 4.8 and 2.8 should be equal, as pointed out in \cite{ann}, \cite{hyl}. We will see here, by counting again bonds and triangles, why the first number is bigger. Let us start with the following definition, with $\sigma_{ia}$ being the Pauli matrix $\sigma_a$ at the site $i$:
+
+\begin{definition}
+The susceptibility of a system of $N$ spins is the $3N\times3N$ matrix
+$$X_{ia,jb}=T^2\,\frac{\partial^2\ln Z}{\partial f_{ia}\partial f_{jb}}$$
+taken at $f=0$, with $Z$ being the partition function of $H-\sum_{ia}f_{ia}\sigma_{ia}$.
+\end{definition}
+
+For free spins this matrix is the identity. In general, in a field which is the same for all spins, what matters is the sum of the entries of $X$ over the sites $i,j$, divided by $N$. If we still denote by $X$ this quantity, in the usual units the susceptibility is
+$$\chi=\frac{4\pi D}{T}\,X$$
+because the magnetic moment of a nucleus is $hg/2$, and there are $4/a^3$ nuclei per unit volume. With the value of $D$ from Table 1 we have $4\pi D=2.02$ nK, in agreement with the above constant $2.0$. In order to compute now $X$, it is better to look at its inverse:
+
+\begin{lemma}
+We have an expansion of the following type, with $A=(A_{ij})$ being the matrix of the couplings,
+$$X^{-1}=1+\frac{A}{T}+\frac{\Phi_2}{T^2}+\frac{\Phi_3}{T^3}+\ldots$$
+where $\Phi_2$ is a sum over the bonds, and $\Phi_3$ is a sum over the bonds and the triangles.
+\end{lemma}
+
+\begin{proof}
+The coefficients are polynomials in the couplings, so we can look at each monomial separately, and draw the graph formed by its bonds. Assume that a bond $K$ appears only once, and that by removing it the graph splits into 2 parts, having no common sites. The matrices from the 2 parts commute, so the traces factorize. Also, in each part, with its interactions but without field, the average of any Pauli matrix is $0$, because reversing all the spins does not change the energy. Thus one field must be in each part, and at order 1 in $K$ we have
+$$X=Y-\frac{YKY}{T}$$
+with $Y$ being the susceptibility of the 2 parts, without $K$. By inverting we obtain $X^{-1}=Y^{-1}+K/T$, so $K$ appears in the term $A/T$, and nowhere else. We conclude that at order 2 we only have the bonds, taken twice, and that at order 3 we have the bonds, taken 3 times, and the triangles.
+\end{proof}
+
+In the $N\to\infty$ limit, with the dipolar sums being taken over balls, all these matrices are invariant under the translations of the lattice, so they map constant fields to constant fields. Thus, for such fields, inverting $X$ is the same as inverting the sums of its entries, and we just have to sum the entries of $X^{-1}$. This is simpler than what we had for the entropy, because the pairs of bonds sharing a site do not contribute. The contributions which are left are as follows:
+
+\begin{proposition}
+The contributions to $\Phi_2,\Phi_3$, summed over the sites, and over the $3$ directions of the field, are as follows:
+\begin{enumerate}
+\item For a bond $A$, at order $2$, we obtain $3Tr(A^2)+\frac{1}{3}Tr(A)^2$.
+
+\item For a bond $A$, at order $3$, we obtain $10\det A+\frac{5}{3}Tr(A)Tr(A^2)-\frac{1}{3}Tr(A)^3$.
+
+\item For a triangle $A,B,C$, we obtain $-10Tr(ABC)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We use the formulas for the traces of Pauli matrices, as follows:
+
+(1) Let $x,y,z$ be the eigenvalues of $A$, and take $T=1$. With a field $f$ on both spins, in the third direction, the energies are $z\pm\sqrt{(x-y)^2+4f^2}$ and $-z\pm(x+y)$. Thus we know $Z$, and the sum of the entries of $X$ is $8e^{-z}\sinh(x-y)/(x-y)Z$. Since the 2 spins play the same role, the sum of the entries of $X^{-1}$ is 4 divided by this number, namely:
+$$\frac{x-y}{\sinh(x-y)}\Big[\cosh(x-y)+e^{2z}\cosh(x+y)\Big]$$
+
+The terms of order 2 are $2z^2+x^2+y^2-(x-y)^2/3$, and by summing over the 3 directions we obtain the formula in the statement.
+
+(2) The terms of order 3 are $4z^3/3+z(x+y)^2-z(x-y)^2/3$. By summing over the 3 directions we obtain $\frac{2}{3}Tr(A^3)+\frac{2}{3}Tr(A)Tr(A^2)+8\det A$, and by expressing $Tr(A^3)$ in terms of the other quantities, this gives the formula in the statement.
+
+(3) Let $t=Tr(ABC)$. If the 2 fields are at the same site, this site has 4 Pauli matrices, and by summing over the directions we obtain $3t$ when the fields are neighbors, up to a cyclic permutation, which happens in $2/3$ of the cases, and $-t$ otherwise. The average is $5t/3$, and we must subtract $3t$, coming from the logarithm. With the sign $-$ from order 3 this gives $4t/3$, and so $4t$ for the 3 sites. If the 2 fields are at different sites, each of these sites has 3 Pauli matrices, and the trace changes its sign when exchanging the field with a bond not touching the other field, so the average is $0$. Thus the contribution to $X$ is $4t$. In order to pass to $X^{-1}$ we must take into account the products of lower order terms too, with the closed paths on the triangle contributing each time with $6t$, and we obtain $-4t-6t-6t+6t=-10t$.
+\end{proof}
+
+As before, we have checked these formulas by brute force, for 4 spins with random couplings, with the program {\tt susceptibility.py}. By summing now over the lattice, we obtain:
+
+\begin{theorem}
+For a sample having the shape of a ball we have, at both signs of $T$,
+$$\chi=\frac{4\pi D}{T+\theta(T)}\quad,\quad\theta(T)=\theta_0+\frac{\theta_1}{T}+\frac{\theta_2}{T^2}+O\left(\frac{1}{T^3}\right)$$
+with $\theta_0=3J_1+\frac{3}{2}J_2$, with $\theta_1=\kappa_2+\frac{3}{8}J_1^2+\frac{3}{16}J_2^2$, and with
+$$\theta_2=-\frac{5}{9}\kappa_3+\frac{3}{16}J_1^3+\frac{3}{32}J_2^3+\frac{15}{2}J_1D^2+\frac{15}{32}J_2D^2$$
+where $\kappa_2,\kappa_3$ are the cumulants computed in section $2$.
+\end{theorem}
+
+\begin{proof}
+By cubic symmetry all the sums over the lattice are multiples of the identity, so we can take the trace, and divide by 3. At order 1 we obtain $\frac{1}{3}\sum_RTr(A_R)=\frac{1}{4}\sum_RJ_R$, with the dipolar force not contributing, for a ball. At order 2, there is $1/2$ bond per site, for each vector $R$, so we obtain
+$$\theta_1=\frac{1}{6}\sum_R\left(3Tr(A_R^2)+\frac{1}{3}Tr(A_R)^2\right)=\kappa_2+\frac{1}{32}\sum_RJ_R^2$$
+which gives the formula in the statement. At order 3, the triangles appear in $\kappa_3$ too, with coefficient 6 instead of $-10$, and when using this, the determinants cancel, and we are left with:
+$$\theta_2=-\frac{5}{9}\kappa_3+\frac{5}{18}\sum_RTr(A_R)Tr(A_R^2)-\frac{1}{18}\sum_RTr(A_R)^3$$
+
+But $Tr(A_R)=3J_R/4$ and $Tr(A_R^2)=3J_R^2/16+3D^2/8r^6$, so we obtain
+$$\theta_2=-\frac{5}{9}\kappa_3+\frac{1}{64}\sum_RJ_R^3+\frac{5D^2}{64}\sum_R\frac{J_R}{r^6}$$
+and by summing over the first and second neighbors, this gives the result.
+\end{proof}
+
+We should mention that $\theta_0$ and $\theta_1$ can be deduced as well from the expansions in \cite{jun}, while $\theta_2$ needs one more order. Also, for an exchange having a longer range, the formulas in the above proof, with sums over $R$, are still valid.
+
+\medskip
+
+Observe that $\chi$ does not depend on the direction of the field with respect to the crystal. This is good news, because the foils in \cite{hyl} were polycrystalline. As for the shape of the sample, for an actual ball, having a boundary, the result is the same, because the dipolar field created by parallel spins vanishes inside a ball, except for a thin layer close to the boundary, which does not count in the limit. In general, the shape brings a constant $n-1/3$ to $1/\chi$, with $n\in[0,1]$ being the demagnetizing factor. For thin foils, parallel to the field, we have $n\simeq0$, so in order to pass to a ball we must add $1/3$ to $1/\chi$, and this is the correction which is used in \cite{hyl} too. Thus $\theta$ increases by $4\pi D/3=0.67$ nK, at both signs of $T$, and the measured numbers 4.8 and 2.8 become 5.5 and 3.5.
+
+\medskip
+
+With the couplings from Table 1 we obtain, with $T$ in nanokelvins:
+$$\theta(T)\simeq3.53+\frac{3.02}{T}-\frac{2.44}{T^2}$$
+
+For $J_1$ alone, our coefficients are $3,\frac{3}{2},-\frac{3}{4}$, in agreement with the series for $\chi$, which is known up to order 14 \cite{kuz}. The orders 4 to 14 of this series change $\theta$ by at most $0.004$, at $|T|\geq4$. With the dipolar force included the next term is $\theta_3/T^3$ with $\theta_3\simeq1.66$, as computed by the program {\tt shells.py}, and this changes $\theta$ by at most $0.03$, so we can trust the above formula there. Here are some numerical values:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$|T|$ (nK)&4&5&7&10&15\\
+\hline
+$\theta$ at $T>0$&4.13&4.03&3.91&3.80&3.72\\
+\hline
+$\theta$ at $T<0$&2.62&2.83&3.05&3.20&3.32\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\sc Table 4.} The number $\theta$ for silver, at both signs of $T$.
+
+\smallskip
+\end{center}
+
+In order to compare, here are the points measured in \cite{hyl}, as we read them from the picture there, with the curves being given by the above formula, with the $1/3$ correction for the foils, and with no parameter to adjust. The dashed part, at lower temperatures, uses the orders 4 to 14 of the series in \cite{kuz} too, via a Pad\'e approximant:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.6,yscale=0.55]
+\draw[->] (0,0) -- (18.6,0) node[right] {$|T|$};
+\draw[->] (0,0) -- (0,12) node[right] {$1/|\chi|$};
+\foreach \x in {5,10,15} \draw (\x,0.13)--(\x,-0.13) node[below] {\x};
+\foreach \y in {2,4,6,8,10} \draw (0.12,\y)--(-0.12,\y) node[left] {\y};
+\draw[blue,very thick] plot[smooth] coordinates {(4.000,3.685) (4.986,4.126) (5.971,4.578) (6.957,5.039) (7.943,5.506) (8.929,5.976) (9.914,6.450) (10.900,6.926) (11.886,7.403) (12.871,7.882) (13.857,8.362) (14.843,8.843) (15.829,9.325) (16.814,9.807) (17.800,10.290)};
+\draw[blue,very thick,dashed] plot[smooth] coordinates {(2.000,2.866) (2.400,3.021) (2.800,3.180) (3.200,3.345) (3.600,3.514) (4.000,3.687)};
+\draw[magenta,very thick] plot[smooth] coordinates {(4.000,1.015) (4.986,1.402) (5.971,1.825) (6.957,2.268) (7.943,2.723) (8.929,3.186) (9.914,3.653) (10.900,4.125) (11.886,4.599) (12.871,5.076) (13.857,5.554) (14.843,6.033) (15.829,6.514) (16.814,6.995) (17.800,7.477)};
+\draw[blue,thick,fill=white] (0.8,2.6) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (1.3,2.9) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (2,3.1) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (2.6,3.6) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (3,3.9) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (5,4.4) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (6.5,5.1) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (7,6.6) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (10.2,8) circle [x radius=0.15,y radius=0.164];
+\draw[blue,thick,fill=white] (16.7,10.7) circle [x radius=0.15,y radius=0.164];
+\fill[magenta] (4.3,1.3) circle [x radius=0.15,y radius=0.164];
+\fill[magenta] (6.5,1.6) circle [x radius=0.15,y radius=0.164];
+\fill[magenta] (7.8,3) circle [x radius=0.15,y radius=0.164];
+\fill[magenta] (8.2,2.2) circle [x radius=0.15,y radius=0.164];
+\fill[magenta] (10.1,4.1) circle [x radius=0.15,y radius=0.164];
+\fill[magenta] (16.6,6.1) circle [x radius=0.15,y radius=0.164];
+\node[blue] at (12.2,9.6) {$T>0$};
+\node[magenta] at (14.2,4.1) {$T<0$};
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 8.} The inverse susceptibility of silver, theory and experiment.
+
+\smallskip
+\end{center}
+
+The agreement is good at $T<0$, while at $T>0$ the theory is too low, by 0.7 on average. By averaging $\theta$ over the temperatures of the points above 1.9 nK, the theory gives 4.1 at $T>0$, and 3.1 at $T<0$, for a ball, instead of 5.5 and 3.5. Thus the difference between the 2 signs of $T$ has the good sign, and about half of the measured size. But the experimental error is of the same order, the overall value in \cite{hyl} being $\theta=4.4\pm1.0$. In terms of the couplings, this means $12J_1+6J_2=370\pm80$ Hz, while the values in Table 1 give 294 Hz, at the limit of the error bar.
+
+\medskip
+
+Part of the scattering of the points comes from the temperature. For instance at $T<0$ the points at 7.8 and 8.2 nK are in the wrong order in Figure 8, and in Figure 7 too, which suggests that the error is in their temperature, and not in their susceptibility.
+
+\medskip
+
+The fact that the number at $T>0$ is the bigger one is not specific to our values of the couplings. Indeed, we have the following result:
+
+\begin{theorem}
+For any values of $J_1,J_2,D$, with $D\neq0$, the numbers $\theta$ at the temperatures $\pm|T|$ satisfy
+$$\theta(|T|)-\theta(-|T|)=\frac{2\theta_1}{|T|}+O\left(\frac{1}{|T|^3}\right)$$
+with $\theta_1>0$. For silver we have $2\theta_1=6.03$, with the temperatures in nanokelvins.
+\end{theorem}
+
+\begin{proof}
+The formula follows from the previous theorem, the contributions of $\theta_0,\theta_2$ being the same at both signs of $T$. As for the positivity of $\theta_1$, this is clear from $\kappa_2>0$.
+\end{proof}
+
+Thus, when $|T|$ is big, the number $\theta$ is bigger at $T>0$, and for silver at a few nanokelvins the difference is of about 1 nK. This is an effect of the fluctuations, which are neglected by the mean field theory.
+
+\section{The critical temperature revisited}
+
+We discuss now the ferromagnetic transition, at $T<0$. In \cite{hnv} the susceptibility $\chi$ of thin silver foils was measured as function of the polarization $P$, and it was found that $|\chi|$ increases with $P$, and then saturates, at a value close to 1. The transition is at the point where the saturation begins, which was found to be $P=0.49\pm0.05$, corresponding to the following entropy:
+$$S=(0.82\pm0.035)\ln2$$
+
+At this point the nuclei are still disordered, so we can use our expansion of the entropy, provided that this converges well. The answer here is as follows:
+
+\begin{proposition}
+The temperatures $T<0$ corresponding to the entropy at the transition, and to its lower and upper bounds, are as follows, in nanokelvins,
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$S/\ln2$&order $2$&order $3$&order $4$\\
+\hline
+$0.785$&$-2.84$&$-3.42$&$-3.49$\\
+\hline
+$0.820$&$-3.10$&$-3.69$&$-3.76$\\
+\hline
+$0.855$&$-3.46$&$-4.06$&$-4.12$\\
+\hline
+\end{tabular}
+\end{center}
+when using the expansion of the entropy up to orders $2,3,4$.
+\end{proposition}
+
+\begin{proof}
+At $T<0$ all the 3 terms have the same sign, and the equation to be solved is:
+$$\frac{\kappa_2}{2T^2}+\frac{\kappa_3}{3|T|^3}+\frac{\kappa_4}{8T^4}=\ln2-S$$
+
+The left term is decreasing in $|T|$, so there is a unique solution, and the numerical values come from {\tt thermometer.py}. For the central value the 3 terms are $0.085$, $0.035$, $0.005$, with sum $0.125$, and we can see here the good convergence.
+\end{proof}
+
+What about the higher orders? For $J_1$ alone, the series for the entropy is known up to order 13, from \cite{gbp}, and the terms of orders 5 to 13 add up to $0.0006$, at the above temperature. With the dipolar force included, the next term in the expansion of $S$ is $\kappa_5/30T^5$, with $\kappa_5\simeq72$, as computed by the program {\tt shells.py}. This adds $0.003$ to the above sum, and the value $-3.76$ becomes $-3.80$.
+
+\medskip
+
+The main uncertainty comes in fact from the couplings themselves. Here is how the temperature changes with them, at the entropy $S=0.82\ln2$, at order 4:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+couplings&$J_1+10\%$&$J_1-10\%$&$J_2=0$&$J_2/h=-8$ Hz&$D=0$\\
+\hline
+$T$ (nK)&$-4.02$&$-3.51$&$-3.89$&$-3.63$&$-2.99$\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\sc Table 5.} Dependence of the temperature on the couplings.
+
+\smallskip
+\end{center}
+
+We can see that $J_2$ is not important, that $J_1$ is important, and that the dipolar force cannot be neglected. As a conclusion, we have the following result:
+
+\begin{theorem}
+For the couplings in Table $1$, the silver nuclei having entropy $(0.82\pm0.035)\ln2$ have, on the negative side, the temperature
+$$T=-3.8^{\,+0.3}_{\,-0.4}\ {\rm nK}$$
+when using the expansion up to order $4$, with the error coming from the entropy only, and with $|T|$ changing by about $7\%$ when $J_1$ changes by $10\%$.
+\end{theorem}
+
+\begin{proof}
+This follows from the above results, by rounding, with the last assertion coming from Table 5, where the changes are $0.26$ and $0.25$ nK.
+\end{proof}
+
+For comparison, the temperature which is given in \cite{hnv} is $-1.9\pm0.4$ nK, coming from the same polarization, via the linear relation mentioned in section 4. A possible systematic error of $20\%$ is mentioned there too, due to the uncertainty of the relation between $P$ and $T$, at $T<0$. The linear relation has a constant term equal to 1, at both signs of $T$, while in our formula this term is negative at $T<0$, and this is where the difference comes from.
+
+\medskip
+
+Let us see now if the transition can be computed directly, without using the measured entropy. We first need to know $\chi$ as function of $P$, and we have here the following result:
+
+\begin{proposition}
+For thin foils, parallel to the field, we have, at both signs of $T$,
+$$\frac{1}{\chi}=\pm\frac{\sqrt{\kappa_2}}{4\pi D}\cdot\frac{1}{P}+\frac{1}{4\pi D}\left(\theta_0-\frac{\kappa_3}{3\kappa_2}\right)-\frac{1}{3}+O(P)$$
+with $\pm$ being the sign of $T$. For silver the coefficients are $0.77$ and $1.37-\frac{1}{3}$.
+\end{proposition}
+
+\begin{proof}
+According to the previous section, we have $1/\chi=(T+\theta(T))/4\pi D-1/3$. On the other hand, by inverting the formula of $1/P$ from section 4, we obtain:
+$$T=\pm\frac{\sqrt{\kappa_2}}{P}-\frac{\kappa_3}{3\kappa_2}+O(P)$$
+
+Since $\theta(T)=\theta_0+O(P)$, this gives the result.
+\end{proof}
+
+In the mean field theory the constant $1.37$ would be $\theta_0/4\pi D=1.74$. In \cite{hnv} the measured points before the transition were fitted with a law of the above type, with the first coefficient being $1/1.30=0.77$, as for free spins, and with the second one being $1.1-\frac{1}{3}$, and it was observed that this last number is much smaller than what is expected from the mean field theory. We can see now one reason for this, namely the term in $\kappa_3$, coming from the triangles. The terms which are left, of order $P$ and higher, go in the same direction. Here is a picture, with the magenta curve being our result in field 0, using the entropy up to order 4, and $1/\chi$ up to order 3, computed by {\tt transition.py}, and with the points being those in \cite{hnv}, as we read them from the picture there:
+
+\begin{center}
+\begin{tikzpicture}[xscale=14,yscale=4.6]
+\draw[->] (0,0) -- (0.75,0) node[right] {$P$};
+\draw[->] (0,0) -- (0,1.3) node[right] {$|\chi|$};
+\foreach \x in {0.2,0.4,0.6} \draw (\x,0.018)--(\x,-0.018) node[below] {\x};
+\foreach \y in {0.5,1} \draw (0.006,\y)--(-0.006,\y) node[left] {\y};
+\draw[dashed] (0,1)--(0.72,1);
+\draw[magenta,very thick] plot[smooth] coordinates {(0.005,0.007) (0.035,0.049) (0.066,0.094) (0.096,0.143) (0.127,0.196) (0.157,0.252) (0.188,0.313) (0.218,0.377) (0.248,0.445) (0.279,0.517) (0.309,0.592) (0.340,0.670) (0.370,0.750) (0.401,0.833) (0.431,0.916) (0.462,1.000)};
+\draw[magenta,very thick,dashed] plot[smooth] coordinates {(0.462,1.000) (0.484,1.060) (0.506,1.120) (0.528,1.178) (0.550,1.235)};
+\draw[brown,thick] plot[smooth] coordinates {(0.005,0.006) (0.031,0.040) (0.057,0.078) (0.083,0.119) (0.110,0.164) (0.136,0.212) (0.162,0.266) (0.188,0.323) (0.214,0.386) (0.240,0.455) (0.267,0.529) (0.293,0.610) (0.319,0.697) (0.345,0.791) (0.371,0.892) (0.397,1.000)};
+\fill[blue] (0.24,0.43) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.31,0.59) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.38,0.74) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.41,0.82) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.45,0.9) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.49,0.95) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.52,1.01) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.55,1.05) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.58,1.05) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.62,1.07) circle [x radius=0.0055,y radius=0.0167];
+\fill[blue] (0.64,1.09) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.26,0.38) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.34,0.59) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.36,0.69) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.41,0.75) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.44,0.89) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.47,0.96) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.48,0.97) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.51,0.98) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.52,1.01) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.55,1.01) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.59,1.03) circle [x radius=0.0055,y radius=0.0167];
+\draw[blue,thick,fill=white] (0.67,1.03) circle [x radius=0.0055,y radius=0.0167];
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 9.} The susceptibility at $T<0$, in field $0$ (white) and $5$ $\mu$T (blue).
+
+\smallskip
+\end{center}
+
+There is no parameter to adjust here, and the agreement is quite good, up to the transition. As for the brown curve, this is for the couplings in \cite{hwl}, to be discussed later. In order to understand now what happens at $|\chi|=1$, let us first look at the mean field theory. Here we have:
+
+\begin{proposition}
+In the mean field theory, the ferromagnetic transition is at
+$$T=-\frac{1}{4}\left(12J_1+6J_2+\frac{32\pi}{3}D\right)$$
+which for silver gives $T=-4.88$ nK.
+\end{proposition}
+
+\begin{proof}
+In the mean field theory each spin sees the average of the other ones, and a small modulation $m$ of the spins, of wave vector $k$, satisfies the equation $m=-M_km/4T$, with $M_k$ being the Fourier transform of the couplings, which is a $3\times3$ matrix. When coming from $T=-\infty$, the first solution is at $T=-\lambda/4$, with $\lambda$ being the biggest eigenvalue of these matrices. The exchange part of $M_k$ is a multiple of the identity, maximal at $k=0$, equal to $12J_1+6J_2$. As for the dipolar part, at $k\to0$ this is a classical sum, due to Lorentz, given by
+$$M_k\to4\pi nD\left(\frac{kk^t}{|k|^2}-\frac{1}{3}\right)$$
+with $n=4$ being the number of sites per unit volume. The biggest eigenvalue is $32\pi D/3$, for $m$ parallel to $k$. This gives the formula in the statement, provided that the maximum over all $k$ is indeed at $k\to0$, and we have checked this numerically, with the program {\tt meanfield.py}.
+\end{proof}
+
+The fact that $m$ is parallel to $k$ means that the ferromagnetic state is formed by thin domains, magnetized perpendicularly to their walls. This is in agreement with the interpretation in \cite{hnv}, where the domains were found to be important. Now by using our formula for the susceptibility, we can improve the mean field theory, as follows:
+
+\begin{theorem}
+When using the expansion of the susceptibility up to order $3$, silver becomes unstable at $T<0$, with respect to modulations with $k\to0$ and $m$ parallel to $k$, when
+$$|T|=\theta(T)+\frac{8\pi D}{3}$$
+whose first solution, when coming from $T=-\infty$, is $T\simeq-3.96$ nK, with $S\simeq0.84\ln2$ and $P\simeq0.46$. At this point, thin foils have $\chi=-1$.
+\end{theorem}
+
+\begin{proof}
+A modulation with $k\to0$ and $m$ parallel to $k$ behaves as a plate, in a field which is perpendicular to it. Here the demagnetizing factor is $n=1$, so we have:
+$$\frac{1}{\chi}=\frac{T+\theta(T)}{4\pi D}+\frac{2}{3}$$
+
+The instability is when this quantity vanishes, which gives the formula in the statement. When coming from $T=-\infty$ we first meet the biggest solution, in absolute value, and with $\theta(T)$ from section 5 this is $T=-3.96$ nK. We obtain then $S$ and $P$ from the expansion of the entropy. As for the last assertion, for thin foils, parallel to the field, we must replace $2/3$ by $-1/3$, and so we obtain $1/\chi=-1$.
+\end{proof}
+
+At order 1 we recover the mean field theory, with $T=-4.88$ nK. We have checked too, numerically, with {\tt transition.py}, that up to order 3 the instability at $k\to0$ comes before those at the other wave vectors. We should mention that what we compute here is the point where the disordered state becomes unstable, and that a discontinuous transition, coming a bit before, is not excluded.
+
+\medskip
+
+ Here is a comparison of the various approaches, with the last 2 lines being a test for our method, in the case of $J_1$ alone, where the transition is known from \cite{gbp}:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+approach&$T$ (nK)&$S/\ln2$\\
+\hline
+mean field theory&$-4.88$&$1$\\
+\hline
+order 3, as above&$-3.96$&$0.84$\\
+\hline
+order 4, with $\kappa_5,\theta_3$&$-3.92$&$0.83$\\
+\hline
+measured entropy, and Theorem 6.2&$-3.8^{\,+0.3}_{\,-0.4}$&$0.82\pm0.035$\\
+\hline
+$J_1$ alone, order 3&$-2.71$&$0.73$\\
+\hline
+$J_1$ alone, from \cite{gbp}&$-2.55$&$0.64$\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\sc Table 6.} The ferromagnetic transition, in several approaches.
+
+\smallskip
+\end{center}
+
+Thus, with the couplings in Table 1, the entropy at the transition is compatible with the measured one. This entropy depends very little on $J_1$, changing by less than $0.01\ln2$ when $J_1$ changes by $10\%$. It depends however on the dipolar force, because with $D=0$ our method gives $S=0.67\ln2$. So, it is the dipolar force which makes the transition appear at a bigger entropy, as suggested in \cite{hnv}.
+
+\medskip
+
+What about the other couplings? With the 9 couplings from \cite{hwl}, and the same $D$, the program {\tt shells.py} gives the following results, with the last column being the average distance, in the quadratic sense, between the curves in Figure 9 and the 6 points there having $P<0.39$, which is the region where both curves are defined:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+couplings&$\theta_0$&$T$ from $S=0.82\ln2$&$T$ at transition&$S/\ln2$&distance\\
+\hline
+Table 1&3.53&$-3.76$&$-3.96$&0.84&0.05\\
+\hline
+9 couplings&4.51&$-4.22$&$-5.02$&0.88&0.14\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\sc Table 7.} Dependence on the choice of the couplings.
+
+\smallskip
+\end{center}
+
+The difference comes mainly from the 24 third neighbors, whose coupling is only $0.193$ nK, but which contribute $1.16$ nK to $\theta_0$. The fact that these neighbors can be important, due to their number, was pointed out in \cite{jun}, for rhodium. We can see that the measurements in \cite{hnv}, where no temperature is involved, prefer the couplings in Table 1, and the conclusion is the same with the 3 points in field 0 only, the distances being then $0.07$ and $0.16$. The instability is at $k\to0$ for the 9 couplings too. For the points in Figure 8 the situation is less clear, with the 9 couplings being better at $T>0$, and not at $T<0$. In any case, the instability is at about $-4$ and $-5$ nanokelvins, for the 2 choices, and the couplings are the main source of uncertainty for our results.
+
+\section{The resonance of silver spins}
+
+The last quantity which was measured on silver, and that we would like to discuss now, is the absorption of radio waves by the nuclei. In 0 field, the nuclei were found in \cite{hnv}, \cite{hyl} to absorb energy at $T>0$, and to emit energy at $T<0$, at frequencies $\nu$ of a few tens of Hz. This is described by a function $\chi''(\nu)$, positive at $T>0$ and negative at $T<0$. With $\chi$ being the static susceptibility, as in section 5, the quotient $\chi''(\nu)/\chi$ is positive at both signs of $T$, and it is natural to look at its moments:
+
+\begin{definition}
+The moments of the resonance line are the numbers
+$$m_n=\frac{2}{\pi\chi}\int_0^\infty\nu^{n-1}\chi''(\nu)\,d\nu\quad,\quad n\geq1$$
+with $\chi''(\nu)$ being the absorption, in $0$ magnetic field.
+\end{definition}
+
+By the Kramers-Kronig formula, the same quantity with $n=0$ is the part of $\chi$ which comes from the transitions between states having different energies, divided by $\chi$. The remaining part comes from the states having the same energy \cite{kub}, and gives no absorption. For a big crystal we expect this remaining part to be 0, because the only conserved quantity that we know of is the energy, and this is not correlated with the total spin, which changes its sign when reversing the spins. We will assume this when comparing with the experiments. In this case $\chi''(\nu)/\nu$ is, up to a constant, the density of a probability measure, and $m_n$ is the corresponding average of $\nu^n$. As for our computations of $m_2$ and $m_4$, these do not need this assumption.
+
+\medskip
+
+The use of moments in magnetic resonance goes back to \cite{vvl}. We refer to \cite{hnw} for the resonance in bigger fields, where the 2 isotopes of silver give 2 different lines. In our case, what makes them interesting is that the exchange forces commute with the total spin of the nuclei. Thus a uniform field, which acts on the total spin, sees only the dipolar force, and we have:
+
+\begin{proposition}
+The second moment of the resonance line is given by
+$$h^2m_2=-\frac{8TE_D}{X}$$
+where $E_D$ is the average dipolar energy per spin, and $X$ is the susceptibility, normalized as in section $5$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be the total spin in some direction, and let $E_i$ be the energies, with probabilities $p_i=e^{-E_i/T}/Z$. The transition between 2 states $i,j$ appears at the frequency $|E_i-E_j|/h$, and contributes to $\chi$ with $|M_{ij}|^2(p_i-p_j)/(E_j-E_i)$, with this quotient being $|M_{ij}|^2p_i/T$ when $E_i=E_j$. Thus, up to a constant, we have:
+$$h^2m_2\sim\sum_{ij}|M_{ij}|^2(p_i-p_j)(E_j-E_i)=-<[M,[M,H]]>_T$$
+
+The exchange disappears from this formula. As for the dipolar energy, its bonds are of type $\sigma_i\cdot A\sigma_j$ with $A$ symmetric and of trace 0. These matrices form a representation of spin 2 of the rotations, so by summing the double commutator over the 3 directions we obtain $2(2+1)=6$ times the dipolar energy. Thus the average over the directions is $-2NE_D$, and by dividing by the sum giving $\chi$, which is $NX/4T$ with this normalization, we obtain the result.
+\end{proof}
+
+Observe that $E_D$ comes from the correlations between the spins, multiplied by dipolar couplings, and so does not depend on the shape of the sample, when this is big. Thus the shape appears only via $X$.
+
+\medskip
+
+
+We can now use the formulas in the previous sections. Indeed, the dipolar energy can be obtained from the partition function, by taking the derivative with respect to $D$, and we have:
+
+\begin{theorem}
+With $c_2,c_{31},c_{32},c_{33},c_4$ and $Q,L$ being as in sections $2$ and $3$, we have
+$$h^2m_2=\frac{8c_2D^2}{X}\left(1-\frac{a_1}{T}+\frac{a_2}{T^2}+O\left(\frac{1}{T^3}\right)\right)$$
+with $a_1,a_2$ being given by the following formulas,
+$$a_1=\frac{2c_{31}J_1+2c_{32}J_2+3c_{33}D}{6c_2}\quad,\quad a_2=\frac{2Q+3LD+4c_4D^2}{24c_2}$$
+which for silver give $a_1\simeq2.02$ and $a_2\simeq2.32$, with the temperatures in nanokelvins.
+\end{theorem}
+
+\begin{proof}
+We have $E_D=-TD\,\partial(\ln Z)/\partial D$, per spin, and by using the expansion of $\ln Z$ from section 1, this gives:
+$$E_D=-TD\,\frac{\partial}{\partial D}\left(\frac{\kappa_2}{2T^2}-\frac{\kappa_3}{6T^3}+\frac{\kappa_4}{24T^4}-\ldots\right)$$
+
+Now by using the formulas of $\kappa_2,\kappa_3,\kappa_4$ from sections 2 and 3, we obtain the result.
+\end{proof}
+
+The next term in the parenthesis is $-a_3/T^3$ with $a_3\simeq2.74$, coming from $\kappa_5$, and we will not use it in what follows, except for estimating the errors.
+
+\medskip
+
+
+In the limit $|T|\to\infty$ we have $X=1$, and we obtain the following number, which depends only on the lattice, and on the magnetic moment of the nuclei:
+$$\sqrt{m_2}=\sqrt{8c_2}\cdot\frac{D}{h}=44.2\ {\rm Hz}$$
+
+This is remarkable, because $J_1,J_2$, which are the main source of uncertainty in what we did so far, do not appear here. In fact, the magnetic moments of the 2 isotopes are a bit different, and so the exchange does not exactly commute with the total magnetic moment. With the isotopes distributed randomly, and with all the couplings being proportional to the products of the magnetic moments, we obtain 45.0 Hz instead of 44.2 Hz, so this effect is small, and we will neglect it.
+
+\medskip
+
+At finite temperature, by using $1/X=1+(\theta(T)-4\pi D/3)/T$, for thin foils, we obtain the following values, in Hz:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$|T|$ (nK)&4&5&7&10&15\\
+\hline
+$\sqrt{m_2}$ at $T>0$&48.2&47.4&46.5&45.9&45.3\\
+\hline
+$\sqrt{m_2}$ at $T<0$&40.7&40.8&41.5&42.3&42.9\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\sc Table 8.} The frequency $\sqrt{m_2}$ for silver, at both signs of $T$.
+
+\smallskip
+\end{center}
+
+Thus the frequencies are smaller at $T<0$, and this was observed in \cite{hyl}. In fact, we can do a direct comparison, because the lines measured there were fitted with the following functions:
+$$\chi''(\nu)=\frac{A}{1+(\nu-\nu_0)^2/\Gamma^2}-\frac{A}{1+(\nu+\nu_0)^2/\Gamma^2}$$
+
+This is the absorption of a damped oscillator, for which $m_2=\nu_0^2+\Gamma^2$. At $T=-4.3$ nK the values in \cite{hyl} are $\nu_0=19.8$ and $\Gamma=43.8$, so $\sqrt{m_2}=48$ Hz, while our result is 41 Hz. But the above function decreases slowly, and most of this difference comes from high frequencies, where nothing was measured, the points in \cite{hyl} stopping at about 180 Hz. When cutting both lines at 180 Hz, with ours being the one computed below, the numbers become 40 Hz and 39 Hz, so the agreement is in fact quite good. At $T=1$ nK, which is too low for our formula, the values in \cite{hyl} are $\nu_0=39.6$ and $\Gamma=59.6$, and the frequencies are indeed bigger.
+
+\medskip
+
+In order to say more about the line, we need the fourth moment. Here the exchange comes back, because it does not commute with the dipolar force, and we have the following result:
+
+\begin{theorem}
+In the limit $|T|\to\infty$, the fourth moment of the resonance line is given by
+$$h^4m_4\simeq(1821.5J_1^2+383.9J_1J_2+1081.2J_2^2)D^2+88881D^4$$
+and for silver we obtain $m_4/m_2^2\simeq6.66$. With the dipolar force alone, this quotient would be $2.95$.
+\end{theorem}
+
+\begin{proof}
+At $|T|\to\infty$ the same computation as before gives, with $M$ being as there:
+$$h^4m_4=\frac{4}{N}<\left|[H,[H,M]]\right|^2>$$
+
+The operator $[H,M]$ is a sum over the bonds, and when taking the commutator with $H$ we obtain single Pauli matrices, coming from the same bond taken twice, and products of 3 Pauli matrices, coming from pairs of bonds sharing a site. Now when taking the square, a product of 3 Pauli matrices can appear from 2 different pairs of bonds only when these bonds belong to the same triangle. Thus the graphs are those for $\kappa_4$, without the squares. The sums over the lattice are computed by the program {\tt resonance.py}, which checks as well the above formulas by brute force, for 4 spins with random couplings.
+
+\medskip
+
+It remains to see why there are no terms in $D^3$. Let us write $H=H_1+H_2$, with the first part being the exchange, and the second one being dipolar. Since $H_1$ commutes with $M$, we have:
+$$[H,[H,M]]=[[H_1,H_2],M]+[H_2,[H_2,M]]$$
+
+The terms in $D^3$ come from the scalar product between these 2 operators. But, when summing over the 3 directions, we can move the commutator with $M$ from the first operator to the second one, and we are led in this way to the following quantity:
+$$\sum_M[[H_2,[H_2,M]],M]=\Big[H_2,\sum_M[[H_2,M],M]\Big]+\sum_M[[H_2,M],[H_2,M]]$$
+
+The last sum is 0, and so is the other one, because $\sum_M[[H_2,M],M]=6H_2$, as explained before. Thus, there are indeed no terms in $D^3$.
+\end{proof}
+
+The quotient for the dipolar force alone is close to $3$, which is the value for a Gaussian. Thus the effect of the exchange is quite big, making the line sharper, with longer wings. This is the well-known exchange narrowing, explained in \cite{vvl}. In our setting, the above proof shows that any exchange increases $m_4$, at $|T|\to\infty$, without changing $m_2$. For the fourth moment in 0 field, for the dipolar force on a cubic lattice, we refer as well to \cite{cka}.
+
+\medskip
+
+Finally, let us try to draw the line itself. For this purpose, we use the well-known method from \cite{mor}. The relaxation $G(t)$ of the total spin, normalized by $G(0)=1$, satisfies an equation of the following type, with $K$ being the memory function:
+$$G'(t)=-\int_0^tK(s)G(t-s)ds$$
+
+The first 2 moments determine $K(0)=4\pi^2m_2$ and $K''(0)=-4\pi^2wK(0)$, with $w=m_4/m_2-m_2$. This number $w$ has some interesting properties, as follows:
+
+\begin{theorem}
+When changing the shape of the sample, the memory function $K(t)$ gets multiplied by a constant. Thus $w=m_4/m_2-m_2$ does not depend on the shape, and for silver we have
+$$\sqrt{w}\simeq105\left(1-\frac{0.11}{T}\right)\ {\rm Hz}$$
+up to a term of order $1/T^2$, with $T$ in nanokelvins, and at both signs of $T$.
+\end{theorem}
+
+\begin{proof}
+Let $\chi(\nu)$ be the response to a field of frequency $\nu$, and let $K_\nu=\int_0^\infty K(t)e^{2\pi i\nu t}dt$. By solving the above equation for $G$ we obtain:
+$$\frac{1}{\chi(\nu)}=\frac{1}{\chi}-\frac{2\pi i\nu}{\chi K_\nu}$$
+
+Now recall from section 5 that the shape of the sample adds a constant to $1/\chi$. At our frequencies the wavelength is much bigger than the sample, so the same constant is added to $1/\chi(\nu)$, at any $\nu$. Thus $\chi K_\nu$ does not change, which gives the first assertion, and then the second one, because $K''(0)/K(0)=-4\pi^2w$. For the last assertion, we can assume that the sample is a ball. With $C=[H,[H,M]]$, by expanding as in section 5 we have
+$$Xh^4m_4=B_0-\frac{B_1}{T}+O\left(\frac{1}{T^2}\right)\quad,\quad B_0=\frac{4}{N}<C^2>\quad,\quad B_1=\frac{4}{N}<HC^2>$$
+where $B_0$ is the number from the previous theorem. As for $B_1$, this is a sum over the lattice too, computed by the program {\tt memory.py}, which gives $B_0\simeq134.6$ and $B_1\simeq265.9$, in powers of nanokelvins. By using now the expansions of $X$ and $m_2$, we obtain
+$$w\simeq w_0\left(1-\frac{0.213}{T}\right)$$
+with $w_0$ being the value of $w$ at $|T|\to\infty$. Since $m_4/m_2^2\simeq6.66$ there, this value is $w_0\simeq5.66\cdot44.2^2$, whose square root is 105 Hz, and this gives the result.
+\end{proof}
+
+We have checked the formulas for $B_1$ by brute force too, for 5 spins with random couplings. In terms of the fourth moment itself, we conclude that this gets multiplied by $1+1.55/T$ for a ball, and by $1+0.78/T$ for thin foils, at first order. In practice, the correction to $w$ is small, of about $5\%$ at $T=-4$ nK.
+
+\medskip
+
+In order to draw the line, the simplest choice for $K$ is a Gaussian having the above values of $K(0)$ and $K''(0)$, as in \cite{tto}, which is given by:
+$$K(t)=4\pi^2m_2\,e^{-2\pi^2wt^2}$$
+
+This is an approximation, that we cannot justify, but which has no parameter to adjust. By taking $m_2$ and $w$ at the given temperature, and then the Fourier transform, we obtain the line. Here is the result at $T<0$ and $P=0.42$, along with the points measured in \cite{hnv}, as we read them from the picture there, divided by the static value $|\chi|=0.46$, coming from the same picture. At this polarization the points in Figure 9 have $|\chi|\simeq0.8$, and we do not know where this difference comes from, so what can be compared here is the shape of the line, and not its size:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.075,yscale=5]
+\draw[->] (0,0) -- (143,0) node[right] {$\nu$ (Hz)};
+\draw[->] (0,0) -- (0,0.8) node[right] {$\chi''/\chi$};
+\foreach \x in {50,100} \draw (\x,0.016)--(\x,-0.016) node[below] {\x};
+\foreach \y in {0.2,0.4,0.6} \draw (1,\y)--(-1,\y) node[left] {\y};
+\draw[magenta,very thick] plot[smooth] coordinates {(0.000,0.000) (4.000,0.202) (8.000,0.370) (12.000,0.487) (16.000,0.553) (20.000,0.579) (24.000,0.579) (28.000,0.562) (33.000,0.528) (38.000,0.489) (45.000,0.433) (55.000,0.361) (65.000,0.299) (75.000,0.247) (90.000,0.186) (105.000,0.140) (120.000,0.104) (135.000,0.077)};
+\draw[blue,thick,fill=white] (11,0.413) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (13.5,0.522) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (17,0.587) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (21,0.652) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (25,0.630) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (29,0.630) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (33,0.674) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (37,0.630) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (40,0.565) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (47,0.543) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (51,0.500) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (56,0.435) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (61,0.391) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (66,0.370) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (70,0.261) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (79,0.217) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (83,0.283) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (88,0.196) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (95,0.196) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (102,0.130) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (109,0.098) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (116,0.141) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (123,0.109) circle [x radius=1.07,y radius=0.016];
+\draw[blue,thick,fill=white] (129,0.065) circle [x radius=1.07,y radius=0.016];
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 10.} The resonance line of silver, at $T<0$ and $P=0.42$.
+
+\smallskip
+\end{center}
+
+We can look as well at the average frequency $m_1$, which was measured in \cite{hnv} as function of $P$, up to 200 Hz. With the same method, and the same cutoff, we obtain:
+
+\begin{center}
+\begin{tikzpicture}[xscale=13,yscale=0.24]
+\draw[->] (0,22) -- (0.7,22) node[right] {$P$};
+\draw[->] (0,22) -- (0,38) node[right] {$m_1$ (Hz)};
+\foreach \x in {0.2,0.4,0.6} \draw (\x,22.3)--(\x,21.7) node[below] {\x};
+\foreach \y in {25,30,35} \draw (0.007,\y)--(-0.007,\y) node[left] {\y};
+\draw[magenta,very thick] plot[smooth] coordinates {(0.008,30.411) (0.026,30.198) (0.053,29.890) (0.080,29.579) (0.117,29.178) (0.167,28.651) (0.212,28.212) (0.266,27.753) (0.319,27.385) (0.355,27.202) (0.400,27.057) (0.432,27.017) (0.461,27.034)};
+\draw[blue,thick,fill=white] (0.05,34.3) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.09,33) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.135,31.4) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.18,29.8) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.225,29.2) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.28,29.3) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.34,30.4) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.415,29.4) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.445,31.1) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.47,30.8) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.485,31.5) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.505,32.2) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.525,33.1) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.55,34) circle [x radius=0.0062,y radius=0.334];
+\draw[blue,thick,fill=white] (0.59,35) circle [x radius=0.0062,y radius=0.334];
+\end{tikzpicture}
+
+\medskip
+
+{\sc Figure 11.} The average frequency at $T<0$, theory and experiment.
+
+\smallskip
+\end{center}
+
+In both pictures our frequencies are too low, by about $10\%$ for the average, and with the maximum in Figure 10 being at 22 Hz, instead of about 30 Hz, but the shape of the line is correct, and so is the decrease of the average frequency, when $P$ increases. The measured average has then a minimum, at $P\simeq0.3$, before the transition. Our curve has a minimum too, but this is very flat, and its position is not reliable. Indeed, when adding the next terms, coming from $\kappa_5,\theta_3$ and $a_3$, the minimum moves from 27.0 Hz at $P\simeq0.44$ to 27.5 Hz at $P\simeq0.38$. So, we cannot say much about this minimum, and what happens after the transition is out of reach with our methods. As for the decrease at the beginning, which does not depend on such details, the reason is simple. When $P$ increases both the dipolar energy and the susceptibility increase, and the susceptibility wins, because at $T<0$ the exchange favors the parallel spins.
+
+\medskip
+
+There are several questions left. On the experimental side, it would be interesting to know if the direct measurements of the temperature, by using $T=dE/dS$, can be done near the transition, and to have more precise data for the susceptibility, in order to see the term in $1/T$, and for the resonance at small $P$, where our value $\sqrt{m_2}=44.2$ Hz could be tested directly. On the theoretical side, the test for $J_1$ alone shows that our method overestimates the entropy at the transition, because the fluctuations close to it are not well described by a few terms, and the problem is to have more terms, with the dipolar force included. Another problem is to have better values for the exchange constants. A related question is to go beyond the Gaussian memory, for instance by computing the sixth moment. Finally, the transition at $T>0$, observed at $0.56$ nK, is out of reach with our methods, since we have no control on the expansion at such temperatures. The same formulas apply to rhodium, with the couplings from \cite{jun}.
+
+\begin{thebibliography}{99}
+\baselineskip=14pt
+
+\bibitem{ann}A.J. Annila, K.N. Clausen, P.J. Hakonen, P.A. Lindgard, O.V. Lounasmaa, K.K. Nummila, A.S. Oja, K. Siemensmeyer, M. Steiner, J.T. Tuoriniemi, H. Weinfurter and H.E. Viertio, Neutron diffraction experiments on ordered silver nuclei at picokelvin temperatures: a feasibility study, Riso National Laboratory report M-2874 (1990).
+
+\bibitem{cka}V. Cutsuridis and P.K. Kahol, Derivation and evaluation of the fourth moment of NMR lineshape in zero-field, {\em Solid State Nucl. Magn. Reson.} {\bf 34} (2008), 191--195.
+
+\bibitem{dal}N.W. Dalton, Second interactions in the Ising and Heisenberg models of ferromagnetism, {\em Proc. Phys. Soc.} {\bf 88} (1966), 659--678.
+
+\bibitem{gbp}M.G. Gonzalez, B. Bernu, L. Pierre and L. Messio, Finite-temperature phase transitions in $S=1/2$ three-dimensional Heisenberg magnets from high-temperature series expansions, {\em Phys. Rev. B} {\bf 107} (2023), 235151.
+
+\bibitem{hak}P.J. Hakonen, Calculation of nuclear-spin entropy in silver and rhodium at positive and negative temperatures using Monte Carlo simulations, {\em Phys. Rev. B} {\bf 49} (1994), 15363--15365.
+
+\bibitem{hnv}P.J. Hakonen, K.K. Nummila, R.T. Vuorinen and O.V. Lounasmaa, Observation of nuclear ferromagnetic ordering in silver at negative nanokelvin temperatures, {\em Phys. Rev. Lett.} {\bf 68} (1992), 365--368.
+
+\bibitem{hnw}P.J. Hakonen, K.K. Nummila and R.T. Vuorinen, Spin dynamics in highly polarized silver at negative absolute temperatures, {\em Phys. Rev. B} {\bf 45} (1992), 2196--2200.
+
+\bibitem{hyl}P.J. Hakonen, S. Yin and O.V. Lounasmaa, Nuclear magnetism in silver at positive and negative absolute temperatures in the low nanokelvin range, {\em Phys. Rev. Lett.} {\bf 64} (1990), 2707--2710.
+
+\bibitem{hwl}B.N. Harmon, X.W. Wang and P.A. Lindgard, Calculation of the Ruderman-Kittel interaction and the nuclear magnetic ordering in silver, in ``Annual progress report of the Department of Solid State Physics'', Riso National Laboratory report R-610 (1992), 27--28.
+
+\bibitem{jun}K.I. Juntunen, K. Lefmann, T.A. Knuuttila and J.T. Tuoriniemi, High temperature expansion and exact diagonalization of the rhodium nuclear spin system compared to experimental results, {\em J. Low Temp. Phys.} {\bf 124} (2001), 271--289.
+
+\bibitem{kub}R. Kubo, Statistical-mechanical theory of irreversible processes I, {\em J. Phys. Soc. Japan} {\bf 12} (1957), 570--586.
+
+\bibitem{kuz}M.D. Kuz'min, Extended high-temperature series for the spin-$1/2$ Heisenberg ferromagnet, {\em Phil. Mag. Lett.} {\bf 99} (2019), 338--350.
+
+\bibitem{lef}K. Lefmann, Nuclear magnetic ordering in silver, Ph.D. thesis, Riso National Laboratory (1995).
+
+\bibitem{lou}O.V. Lounasmaa, Nuclear magnetism in copper, silver and rhodium, {\em Mat. Fys. Medd. Dan. Vid. Selsk.} {\bf 45} (1997), 401.
+
+\bibitem{mar}C.D. Marquard, High-temperature expansions for magnetic lattices with arbitrary interactions: application to GdCl$_3$, {\em Proc. Phys. Soc.} {\bf 92} (1967), 650--664.
+
+\bibitem{mor}H. Mori, Transport, collective motion, and Brownian motion, {\em Prog. Theor. Phys.} {\bf 33} (1965), 423--455.
+
+\bibitem{olo}A.S. Oja and O.V. Lounasmaa, Nuclear magnetic ordering in simple metals at positive and negative nanokelvin temperatures, {\em Rev. Mod. Phys.} {\bf 69} (1997), 1--136.
+
+\bibitem{slr}H.J. Schmidt, A. Lohmann and J. Richter, Eighth-order high-temperature expansion for general Heisenberg Hamiltonians, {\em Phys. Rev. B} {\bf 84} (2011), 104443.
+
+\bibitem{tto}K. Tomita and H. Tomita, A dynamic approach to phase transition based on moments, {\em Prog. Theor. Phys.} {\bf 45} (1971), 1407--1436.
+
+\bibitem{vvl}J.H. Van Vleck, The dipolar broadening of magnetic resonance lines in crystals, {\em Phys. Rev.} {\bf 74} (1948), 1168--1183.
+
+\end{thebibliography}
+
+\end{document}
